@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>لوحة المشاريع</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script><style>
 :root{
   --bg:#0D1117;
@@ -178,6 +178,30 @@ details.acc[open]>summary{border-bottom:1px solid var(--border)}
 .rcard .ring{width:96px;height:96px}.rcard .ring b{font-size:20px}
 .cmp{width:100%;border-collapse:collapse;font-size:13px}.cmp th{color:var(--text-3);font-size:11px;text-align:right;padding:8px;border-bottom:1px solid var(--border)}.cmp td{padding:10px 8px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
 .pane{display:none}.pane.on{display:block}
+
+/* ---- v3 polish ---- */
+:root{--bg:#0A0C0F;--surface:#111418;--surface-2:#181C22;--border:#1E232A;--text:#EDEFF2;--text-2:#9BA3AF;--text-3:#636C78;--radius:14px}
+body{font-family:'IBM Plex Sans Arabic','Cairo',system-ui,sans-serif;max-width:1240px;margin:0 auto;padding:0 32px 56px;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(10,12,15,.92);padding:18px 0;margin-bottom:28px}
+.brand .mark{background:transparent;border:1px solid var(--border);border-radius:10px}
+.brand h1{font-size:17px;font-weight:700;letter-spacing:0}
+.master{background:transparent;font-size:12px}
+.kpis{gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:32px;overflow:hidden}
+.kpi{background:transparent;border:0;border-left:1px solid var(--border);border-radius:0;padding:20px 24px}.kpi:last-child{border-left:0}
+.kpi .ico{display:none}.kpi .label{font-size:12.5px;color:var(--text-2);font-weight:500}.kpi .value{font-size:32px;font-weight:600;margin-top:8px;letter-spacing:-.5px}
+.tabs{position:static;gap:28px;border-bottom:1px solid var(--border);padding:0;margin:0 0 28px}
+.tab{background:none!important;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 2px;font-size:14px;font-weight:600;color:var(--text-3);margin-bottom:-1px}
+.tab:hover{color:var(--text)}.tab.on{color:var(--text);border-bottom-color:var(--accent)}
+details.acc{border-radius:var(--radius);margin-bottom:12px}details.acc>summary{padding:18px 22px;gap:18px}details.acc>summary:hover{background:var(--surface-2)}
+.sumtxt .t{font-size:15.5px;font-weight:600}.sumtxt .m{font-size:12.5px}
+.status{font-weight:600;font-size:11.5px;padding:3px 12px}
+.acc .inner{padding:24px 22px 26px}.sub{font-size:11.5px;font-weight:600;letter-spacing:.2px;color:var(--text-3);margin:26px 0 12px}
+.vcard{border-radius:12px}.vthumb{border-radius:0}.vtitle{font-size:12.5px;font-weight:600}
+.rcard,.chart{border-radius:var(--radius);padding:20px}.chart h3{font-size:14px;font-weight:600}
+.cmp th{font-weight:500}.cmp td,.ptable td{padding:14px 10px}
+.sec-head h2{font-size:15px;font-weight:600}.sec-head h2::before{display:none}
+footer{border-top:1px solid var(--border);margin-top:40px}
+@media(max-width:640px){body{padding:0 16px 40px}.kpis{grid-template-columns:1fr 1fr}.kpi{border-bottom:1px solid var(--border)}.tabs{gap:18px;overflow-x:auto}}
 </style></head><body>
 <div id="gate"><h2>لوحة المشاريع</h2><input id="pw" type="password" placeholder="كلمة سر الماستر"><button onclick="unlock()">دخول</button><p id="err" style="color:var(--text-3);font-size:12px"></p></div>
 <div id="app" hidden>
@@ -207,7 +231,7 @@ const vcard=v=>{const c=v.platform=='YouTube'?'yt':'fb';const t=v.thumb?`<img sr
 return `<a class="vcard" ${v.url?`href="${v.url}" target="_blank"`:''}><div class="vthumb">${t}<span class="badge b-${c}">${v.platform=='YouTube'?'يوتيوب':'فيسبوك'}</span></div><div class="vbody"><div class="vtitle">${v.title}</div><div class="vstats"><span>👁 ${n(v.views)}</span><span>❤ ${n(v.likes)}</span><span>💬 ${n(v.comments)}</span></div><div class="vtime">${(v.status=='published'?'نُشر ':'مجدول ')+v.published.replace('T',' ')}</div></div></a>`};
 const vsum=id=>D.videos.filter(v=>v.project==id&&v.views!=null).reduce((s,v)=>s+v.views,0);
 function render(){charts.forEach(c=>c.destroy());charts=[];
-upd.textContent='آخر تحديث: '+new Date(D.updated).toLocaleString('ar-EG')+' — بيتحدث من المشاريع أول بأول';
+upd.textContent='آخر تحديث: '+new Date(D.updated).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})+' — بيتحدث من المشاريع أول بأول';
 const pub=D.videos.filter(v=>v.status=='published'),sum=a=>a.length?a.reduce((s,v)=>s+v.views,0):null;
 const yv=pub.filter(v=>v.platform=='YouTube'&&v.views!=null),fv=pub.filter(v=>v.platform=='Facebook'&&v.views!=null);
 kpis.innerHTML=[['ico-yt','▶','مشاهدات يوتيوب',n(sum(yv))],['ico-fb','f','مشاهدات فيسبوك',n(sum(fv))],['ico-vid','🎬','فيديوهات منشورة',pub.length],['ico-prj','◈','مشاريع نشطة',D.projects.filter(p=>p.status=='active').length]].map(k=>`<div class="kpi"><div class="label"><span class="ico ${k[0]}">${k[1]}</span> ${k[2]}</div><div class="value">${k[3]}</div></div>`).join('');
@@ -225,7 +249,7 @@ document.getElementById('p-posts').innerHTML=D.projects.filter(p=>D.posts.some(x
 rings.innerHTML=D.projects.map(p=>`<div class="rcard">${ring(pr(p),96,pcol(p))}<b style="font-size:13px">${p.name}</b><span class="m" style="font-size:11px;color:var(--text-2)">${ST[p.status][1]}</span></div>`).join('');
 cmp.innerHTML='<tr><th>المشروع</th><th>الحالة</th><th>التقدم</th><th>فيديوهات</th><th>منشور</th><th>مجدول</th><th>بوستات</th><th>مشاهدات</th></tr>'+D.projects.map(p=>{const vs=D.videos.filter(v=>v.project==p.id),pb=vs.filter(v=>v.status=='published').length,hv=vs.some(v=>v.views!=null);return `<tr><td><b>${p.name}</b></td><td>${ST[p.status][1]}</td><td>${pr(p)}%</td><td>${vs.length}</td><td>${pb}</td><td>${vs.length-pb}</td><td>${D.posts.filter(x=>x.project==p.id).length}</td><td>${hv?n(vsum(p.id)):'—'}</td></tr>`}).join('');
 fnote.textContent='— يعني الإحصائية لسه متجمعتش من المنصة. مفيش أرقام تقديرية.';
-Chart.defaults.color='#9AA4B2';Chart.defaults.borderColor='#262E38';Chart.defaults.font.family='Cairo';
+Chart.defaults.color='#9AA4B2';Chart.defaults.borderColor='#262E38';Chart.defaults.font.family='IBM Plex Sans Arabic';
 const empty=id=>{const c=document.getElementById(id);if(c)c.parentNode.innerHTML='<div class="empty">مفيش بيانات كفاية لسه، بتتجمع أول بأول</div>'};
 if(tab!='cmp')return;
 const tv=D.videos.filter(v=>v.views!=null).sort((a,b)=>b.views-a.views).slice(0,5);
