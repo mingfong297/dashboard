@@ -159,18 +159,38 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-
 a.vcard{text-decoration:none;color:inherit}.vcard:hover,.pcard:hover{border-color:#3a4552}
 .pcard,.vcard{transition:border-color .12s ease}@media(max-width:1100px){.videos{grid-template-columns:repeat(3,1fr)}.projects{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.videos{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}body{padding:16px}}
+
+.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tab{background:var(--surface);border:1px solid var(--border);color:var(--text-2);font-family:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:8px 22px;cursor:pointer}
+.tab.on{background:var(--accent-soft);border-color:rgba(232,163,61,.4);color:var(--accent)}
+details.acc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:14px 18px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:'▾';margin-right:auto;color:var(--text-3);transition:transform .12s}
+details.acc[open]>summary::after{transform:rotate(180deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--border)}
+.acc .inner{padding:18px}.ring{position:relative;width:64px;height:64px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.sumtxt{display:flex;flex-direction:column;gap:2px}.sumtxt .t{font-weight:800;font-size:15px}.sumtxt .m{font-size:12px;color:var(--text-2)}
+.sub{font-size:12px;color:var(--text-3);margin:18px 0 10px;font-weight:700}
+.rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.rcard .ring{width:96px;height:96px}.rcard .ring b{font-size:20px}
+.cmp{width:100%;border-collapse:collapse;font-size:13px}.cmp th{color:var(--text-3);font-size:11px;text-align:right;padding:8px;border-bottom:1px solid var(--border)}.cmp td{padding:10px 8px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.pane{display:none}.pane.on{display:block}
 </style></head><body>
 <div id="gate"><h2>لوحة المشاريع</h2><input id="pw" type="password" placeholder="كلمة سر الماستر"><button onclick="unlock()">دخول</button><p id="err" style="color:var(--text-3);font-size:12px"></p></div>
 <div id="app" hidden>
 <div class="topbar"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div><div><h1>لوحة المشاريع</h1><small id="upd"></small></div></div><div class="master"><span class="dot"></span> حساب الماستر — متصل</div></div>
 <div class="kpis" id="kpis"></div>
-<div class="sec-head"><h2>المشاريع</h2><div class="tools" id="pf"></div></div><div class="projects" id="projects"></div>
-<div class="sec-head"><h2>الفيديوهات</h2><div class="tools" id="vf"></div></div><div class="videos" id="videos"></div>
-<div class="sec-head"><h2>الإحصائيات والمقارنات</h2></div><div class="charts"><div class="chart"><h3>المشاهدات عبر الوقت</h3><div class="sub">من سجل الإحصائيات الفعلي</div><div class="cwrap"><canvas id="c1"></canvas></div></div><div class="chart"><h3>مقارنة الفيديوهات</h3><div class="sub">الأعلى بالمشاهدات</div><div class="cwrap"><canvas id="c2"></canvas></div></div><div class="chart"><h3>توزيع المنصات</h3><div class="sub">مشاهدات كل منصة</div><div class="cwrap"><canvas id="c3"></canvas></div></div></div>
-<div class="sec-head"><h2>البوستات</h2></div><div class="chart" style="padding:6px 10px"><table class="ptable" id="posts"></table></div>
-<footer><span id="fnote"></span><span>نسخة 1</span></footer></div>
+<div class="tabs" id="tabs"></div>
+<div class="pane" id="p-projects"></div><div class="pane" id="p-videos"></div><div class="pane" id="p-posts"></div>
+<div class="pane" id="p-cmp"><div class="rings" id="rings"></div>
+<div class="charts"><div class="chart"><h3>المشاهدات عبر الوقت</h3><div class="sub" style="margin:0 0 8px">من سجل الإحصائيات الفعلي</div><div class="cwrap"><canvas id="c1"></canvas></div></div><div class="chart"><h3>مقارنة الفيديوهات</h3><div class="sub" style="margin:0 0 8px">الأعلى بالمشاهدات</div><div class="cwrap"><canvas id="c2"></canvas></div></div><div class="chart"><h3>توزيع المنصات</h3><div class="sub" style="margin:0 0 8px">مشاهدات كل منصة</div><div class="cwrap"><canvas id="c3"></canvas></div></div></div>
+<div class="sec-head"><h2>مقارنة شاملة بين المشاريع</h2></div><div class="chart" style="padding:8px 12px"><table class="cmp" id="cmp"></table></div></div>
+<footer><span id="fnote"></span><span>نسخة 2</span></footer></div>
 <script>
-let D,pf='all',vf='all',charts=[];const B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let D,tab='projects',charts=[];const B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(){try{const e=await(await fetch('data.enc.json?'+Date.now())).json();
 const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.value),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:B(e.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -178,33 +198,38 @@ D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM
 localStorage.k=pw.value;gate.hidden=true;app.hidden=false;render()}catch(x){err.textContent='كلمة السر غلط'}}
 pw.addEventListener('keydown',e=>{if(e.key=='Enter')unlock()});if(localStorage.k){pw.value=localStorage.k;unlock()}
 const n=v=>v==null?'—':(v>=10000?(v/1000).toFixed(1)+'k':v.toLocaleString('en'));
-const pn=id=>(D.projects.find(p=>p.id==id)||{}).name||id;
 const ST={active:['st-active','نشط'],done:['st-done','منتهي ✓'],paused:['st-paused','متوقف مؤقتًا'],recurring:['st-active','متكرر']};
-const PL={YouTube:'yt',Facebook:'fb'};
-function chips(id,opts,cur,fn){document.getElementById(id).innerHTML=opts.map(([k,l])=>`<button class="chip-filter ${k==cur?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}
-function setP(k){pf=k;render()}function setV(k){vf=k;render()}
-function when(v){const sch=v.status!='published';return (sch?'مجدول ':'نُشر ')+v.published.replace('T',' ')}
+const TABS={projects:'المشاريع',videos:'الفيديوهات',posts:'البوستات',cmp:'المقارنات'};
+const ring=(p,sz,col)=>{const r=sz*0.4,c=2*Math.PI*r;return `<div class="ring" style="width:${sz}px;height:${sz}px"><svg width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#1C232D" stroke-width="${sz/10}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sz/10}" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}"/></svg><b>${p}%</b></div>`};
+const pcol=p=>p.status=='done'?'#3FB950':p.status=='paused'?'#6E7681':'#E8A33D';
+const pr=p=>p.status=='done'?100:p.progress;
+const vcard=v=>{const c=v.platform=='YouTube'?'yt':'fb';const t=v.thumb?`<img src="${v.thumb}" loading="lazy">`:`<div class="ph"><span style="font-size:34px;font-weight:800;color:var(--text-3)">${v.platform[0]}</span>${v.status=='published'?'بدون صورة مصغرة':'لسه متنزلش'}</div>`;
+return `<a class="vcard" ${v.url?`href="${v.url}" target="_blank"`:''}><div class="vthumb">${t}<span class="badge b-${c}">${v.platform=='YouTube'?'يوتيوب':'فيسبوك'}</span></div><div class="vbody"><div class="vtitle">${v.title}</div><div class="vstats"><span>👁 ${n(v.views)}</span><span>❤ ${n(v.likes)}</span><span>💬 ${n(v.comments)}</span></div><div class="vtime">${(v.status=='published'?'نُشر ':'مجدول ')+v.published.replace('T',' ')}</div></div></a>`};
+const vsum=id=>D.videos.filter(v=>v.project==id&&v.views!=null).reduce((s,v)=>s+v.views,0);
 function render(){charts.forEach(c=>c.destroy());charts=[];
 upd.textContent='آخر تحديث: '+new Date(D.updated).toLocaleString('ar-EG')+' — بيتحدث من المشاريع أول بأول';
-const pub=D.videos.filter(v=>v.status=='published'),yv=pub.filter(v=>v.platform=='YouTube'&&v.views!=null),fv=pub.filter(v=>v.platform=='Facebook'&&v.views!=null);
-const sum=a=>a.length?a.reduce((s,v)=>s+v.views,0):null;
-kpis.innerHTML=[['ico-yt','▶','مشاهدات يوتيوب (فيديوهات منشورة)',n(sum(yv))],['ico-fb','f','مشاهدات فيسبوك (ريلز منشورة)',n(sum(fv))],['ico-vid','🎬','فيديوهات منشورة',pub.length],['ico-prj','◈','مشاريع نشطة',D.projects.filter(p=>p.status=='active').length]].map(k=>`<div class="kpi"><div class="label"><span class="ico ${k[0]}">${k[1]}</span> ${k[2]}</div><div class="value">${k[3]}</div></div>`).join('');
-chips('pf',[['all','الكل'],['active','نشط'],['done','منتهي']],pf,'setP');
-projects.innerHTML=D.projects.filter(p=>pf=='all'||p.status==pf).map(p=>{const s=ST[p.status],done=p.status=='done',vc=D.videos.filter(v=>v.project==p.id).length,pc=D.posts.filter(v=>v.project==p.id).length;
-return `<div class="pcard"><div class="row1"><div class="pname"><div class="pthumb" style="display:flex;align-items:center;justify-content:center;color:var(--text-3)">${p.name[0]}</div>${p.name}</div><span class="status ${s[0]}">${s[1]}</span></div>
-<div class="pmeta" style="color:var(--text-3)">${p.desc}</div><div class="pbar"><i class="${done?'done':''}" style="width:${done?100:p.progress}%"></i></div>
-<div class="pmeta"><span>التقدم <b>${done?100:p.progress}%</b></span><span>فيديوهات <b>${vc}</b> · بوستات <b>${pc}</b></span></div>
-<div class="tl">${p.milestones.map(m=>`<div class="step ${m.hit?'hit':''}">${m.label}</div>`).join('')}</div></div>`}).join('');
-chips('vf',[['all','الكل'],['YouTube','يوتيوب'],['Facebook','فيسبوك'],['top','الأعلى مشاهدة']],vf,'setV');
-let vs=D.videos.slice();if(vf=='top')vs=vs.filter(v=>v.views!=null).sort((a,b)=>b.views-a.views);else if(vf!='all')vs=vs.filter(v=>v.platform==vf);else vs.sort((a,b)=>(b.published>a.published?1:-1));
-videos.innerHTML=vs.map(v=>{const c=PL[v.platform];const t=v.thumb?`<img src="${v.thumb}" loading="lazy">`:`<div class="ph"><span style="font-size:34px;font-weight:800;color:var(--text-3)">${pn(v.project)[0]}</span>${v.status=='published'?'بدون صورة مصغرة':'لسه متنزلش'}</div>`;
-return `<a class="vcard" ${v.url?`href="${v.url}" target="_blank"`:''}><div class="vthumb">${t}<span class="badge b-${c}">${v.platform=='YouTube'?'يوتيوب':'فيسبوك'}</span></div><div class="vbody"><div class="vtitle">${v.title}</div><div class="vstats"><span>👁 ${n(v.views)}</span><span>❤ ${n(v.likes)}</span><span>💬 ${n(v.comments)}</span></div><div class="vtime">${when(v)} · ${pn(v.project)}</div></div></a>`}).join('');
-posts.innerHTML='<tr><th>البوست</th><th>المشروع</th><th>المنصة</th><th>الوقت</th><th>تفاعل</th></tr>'+D.posts.map(p=>`<tr><td><a href="${p.url}" target="_blank" style="color:inherit">${p.text}</a></td><td><span class="tag-src">${pn(p.project)}</span></td><td>${p.platform}</td><td class="num">${p.date}</td><td class="num">${n(p.reactions)}</td></tr>`).join('');
-fnote.textContent='الأرقام الفاضية (—) يعني لسه الإحصائية متجمعتش من المنصة. مفيش أرقام تقديرية.';
+const pub=D.videos.filter(v=>v.status=='published'),sum=a=>a.length?a.reduce((s,v)=>s+v.views,0):null;
+const yv=pub.filter(v=>v.platform=='YouTube'&&v.views!=null),fv=pub.filter(v=>v.platform=='Facebook'&&v.views!=null);
+kpis.innerHTML=[['ico-yt','▶','مشاهدات يوتيوب',n(sum(yv))],['ico-fb','f','مشاهدات فيسبوك',n(sum(fv))],['ico-vid','🎬','فيديوهات منشورة',pub.length],['ico-prj','◈','مشاريع نشطة',D.projects.filter(p=>p.status=='active').length]].map(k=>`<div class="kpi"><div class="label"><span class="ico ${k[0]}">${k[1]}</span> ${k[2]}</div><div class="value">${k[3]}</div></div>`).join('');
+tabs.innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="tab ${k==tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
+for(const k in TABS)document.getElementById('p-'+k).classList.toggle('on',k==tab);
+const op=(id)=>document.querySelector('#p-'+id+' details[open]')?'':'';
+// projects: one collapsible block per project
+p_=document.getElementById('p-projects');p_.innerHTML=D.projects.map(p=>{const s=ST[p.status];const vs=D.videos.filter(v=>v.project==p.id),ps=D.posts.filter(x=>x.project==p.id);
+return `<details class="acc"><summary>${ring(pr(p),64,pcol(p))}<div class="sumtxt"><span class="t">${p.name}</span><span class="m">${vs.length} فيديو · ${ps.length} بوست · بدأ ${p.started}</span></div><span class="status ${s[0]}">${s[1]}</span></summary><div class="inner"><p class="pmeta" style="margin-bottom:14px">${p.desc}</p><div class="sub">التايم لاين</div><div class="tl">${p.milestones.map(m=>`<div class="step ${m.hit?'hit':''}">${m.label}</div>`).join('')}</div><div class="sub">سجل الأحداث</div><div class="tl" style="display:block;border-right:2px solid var(--border);padding-right:12px">${p.timeline.map(t=>`<div style="margin:6px 0;font-size:12.5px"><span style="color:var(--text-3)">${t.date}</span> ${t.text}</div>`).join('')}</div>${vs.length?`<div class="sub">فيديوهات المشروع</div><div class="videos" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${vs.map(vcard).join('')}</div>`:''}</div></details>`}).join('');
+// videos: grouped by project then split platform status
+document.getElementById('p-videos').innerHTML=D.projects.filter(p=>D.videos.some(v=>v.project==p.id)).map(p=>{const vs=D.videos.filter(v=>v.project==p.id);const g=(t,a)=>a.length?`<div class="sub">${t} (${a.length})</div><div class="videos" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${a.map(vcard).join('')}</div>`:'';
+return `<details class="acc"><summary><div class="sumtxt"><span class="t">${p.name}</span><span class="m">${vs.length} فيديو</span></div></summary><div class="inner">${g('منشور',vs.filter(v=>v.status=='published'))}${g('مجدول / جاهز',vs.filter(v=>v.status!='published'))}</div></details>`}).join('');
+document.getElementById('p-posts').innerHTML=D.projects.filter(p=>D.posts.some(x=>x.project==p.id)).map(p=>`<details class="acc"><summary><div class="sumtxt"><span class="t">${p.name}</span><span class="m">${D.posts.filter(x=>x.project==p.id).length} بوست</span></div></summary><div class="inner"><table class="ptable"><tr><th>البوست</th><th>المنصة</th><th>الوقت</th><th>تفاعل</th></tr>${D.posts.filter(x=>x.project==p.id).map(x=>`<tr><td><a href="${x.url}" target="_blank" style="color:inherit">${x.text}</a></td><td>${x.platform}</td><td class="num">${x.date}</td><td class="num">${n(x.reactions)}</td></tr>`).join('')}</table></div></details>`).join('')||'<div class="empty">مفيش بوستات لسه</div>';
+// comparison
+rings.innerHTML=D.projects.map(p=>`<div class="rcard">${ring(pr(p),96,pcol(p))}<b style="font-size:13px">${p.name}</b><span class="m" style="font-size:11px;color:var(--text-2)">${ST[p.status][1]}</span></div>`).join('');
+cmp.innerHTML='<tr><th>المشروع</th><th>الحالة</th><th>التقدم</th><th>فيديوهات</th><th>منشور</th><th>مجدول</th><th>بوستات</th><th>مشاهدات</th></tr>'+D.projects.map(p=>{const vs=D.videos.filter(v=>v.project==p.id),pb=vs.filter(v=>v.status=='published').length,hv=vs.some(v=>v.views!=null);return `<tr><td><b>${p.name}</b></td><td>${ST[p.status][1]}</td><td>${pr(p)}%</td><td>${vs.length}</td><td>${pb}</td><td>${vs.length-pb}</td><td>${D.posts.filter(x=>x.project==p.id).length}</td><td>${hv?n(vsum(p.id)):'—'}</td></tr>`}).join('');
+fnote.textContent='— يعني الإحصائية لسه متجمعتش من المنصة. مفيش أرقام تقديرية.';
 Chart.defaults.color='#9AA4B2';Chart.defaults.borderColor='#262E38';Chart.defaults.font.family='Cairo';
-const empty=id=>{const c=document.getElementById(id).parentNode;c.innerHTML='<div class="empty">مفيش بيانات كفاية لسه، بتتجمع أول بأول</div>'};
+const empty=id=>{const c=document.getElementById(id);if(c)c.parentNode.innerHTML='<div class="empty">مفيش بيانات كفاية لسه، بتتجمع أول بأول</div>'};
+if(tab!='cmp')return;
 const tv=D.videos.filter(v=>v.views!=null).sort((a,b)=>b.views-a.views).slice(0,5);
 if(tv.length)charts.push(new Chart(c2,{type:'bar',data:{labels:tv.map(v=>v.title.slice(0,22)),datasets:[{data:tv.map(v=>v.views),backgroundColor:['#E8A33D','#E8A33Dd9','#E8A33Db3','#E8A33D8c','#E8A33D66'],borderRadius:4}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{position:'right'}}}})); else empty('c2');
-const h=D.history||[];if(h.length>1){const ds=[...new Set(h.map(x=>x.date))].sort();const sr=(pl,col)=>({label:pl,borderColor:col,backgroundColor:col+'22',fill:true,tension:0,borderWidth:2.2,pointRadius:2,data:ds.map(d=>h.filter(x=>x.date==d&&x.platform==pl&&(pf=='all'||x.project==pf)).reduce((s,x)=>s+x.views,0))});charts.push(new Chart(c1,{type:'line',data:{labels:ds,datasets:[sr('YouTube','#FF0033'),sr('Facebook','#1877F2')]},options:{maintainAspectRatio:false}}))}else empty('c1');
+const h=D.history||[];if(h.length>1){const ds=[...new Set(h.map(x=>x.date))].sort();const sr=(pl,col)=>({label:pl,borderColor:col,backgroundColor:col+'22',fill:true,tension:0,borderWidth:2.2,pointRadius:2,data:ds.map(d=>h.filter(x=>x.date==d&&x.platform==pl).reduce((s,x)=>s+x.views,0))});charts.push(new Chart(c1,{type:'line',data:{labels:ds,datasets:[sr('YouTube','#FF0033'),sr('Facebook','#1877F2')]},options:{maintainAspectRatio:false}}))}else empty('c1');
 const ys=sum(yv),fs=sum(fv);if(ys!=null||fs!=null)charts.push(new Chart(c3,{type:'doughnut',data:{labels:['يوتيوب','فيسبوك'],datasets:[{data:[ys||0,fs||0],backgroundColor:['#FF0033','#1877F2'],borderWidth:0}]},options:{cutout:'72%',maintainAspectRatio:false}}));else empty('c3');}
 </script></body></html>
