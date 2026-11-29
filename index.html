@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>لوحة المشاريع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script><style>
+:root{
+  --bg:#0D1117;
+  --surface:#151B23;
+  --surface-2:#1C232D;
+  --border:#262E38;
+  --text:#E6E9EE;
+  --text-2:#9AA4B2;
+  --text-3:#5D6875;
+  --accent:#E8A33D;
+  --accent-soft:rgba(232,163,61,.12);
+  --green:#3FB950;
+  --green-soft:rgba(63,185,80,.12);
+  --gray-chip:#6E7681;
+  --yt:#FF0033;
+  --fb:#1877F2;
+  --teal:#39C5CF;
+  --radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo','Tajawal',system-ui,sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  padding:24px 28px 40px;
+}
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:22px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{
+  width:38px;height:38px;border-radius:10px;background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(232,163,61,.35);
+}
+.brand .mark svg{width:20px;height:20px}
+.brand h1{font-size:19px;font-weight:800}
+.brand small{display:block;font-size:11.5px;color:var(--text-2);font-weight:400}
+.master{
+  display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--border);border-radius:999px;padding:6px 14px;
+  font-size:12.5px;color:var(--text-2);
+}
+.master .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+/* ---------- KPI strip ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.kpi{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;
+}
+.kpi .label{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:7px}
+.kpi .value{font-size:26px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .delta{font-size:11.5px;color:var(--green);margin-top:2px}
+.kpi .delta.down{color:#F47067}
+.kpi .ico{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.ico-yt{background:rgba(255,0,51,.12)}
+.ico-fb{background:rgba(24,119,242,.12)}
+.ico-vid{background:var(--accent-soft)}
+.ico-prj{background:rgba(57,197,207,.12)}
+/* ---------- section headers ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 14px}
+.sec-head h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:9px}
+.sec-head h2::before{content:'';width:4px;height:18px;border-radius:2px;background:var(--accent)}
+.sec-head .tools{display:flex;gap:8px}
+.chip-filter{
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);
+  font-family:inherit;font-size:12px;border-radius:999px;padding:4px 13px;cursor:pointer;
+}
+.chip-filter.on{background:var(--accent-soft);border-color:rgba(232,163,61,.4);color:var(--accent)}
+/* ---------- project cards ---------- */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;display:flex;flex-direction:column;gap:11px;
+}
+.pcard .row1{display:flex;align-items:center;justify-content:space-between}
+.pcard .pname{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
+.pcard .pthumb{
+  width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none;
+  border:1px solid var(--border);background:var(--surface-2);
+}
+.status{font-size:11px;font-weight:700;border-radius:999px;padding:3px 11px}
+.st-active{background:var(--accent-soft);color:var(--accent)}
+.st-done{background:var(--green-soft);color:var(--green)}
+.st-paused{background:rgba(110,118,129,.15);color:var(--gray-chip)}
+.pbar{height:5px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pbar i.done{background:var(--green)}
+.pmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-2)}
+.pmeta b{color:var(--text);font-variant-numeric:tabular-nums}
+.tl{display:flex;align-items:center;gap:0;margin-top:2px}
+.tl .step{flex:1;text-align:center;font-size:10.5px;color:var(--text-3);position:relative;padding-top:12px}
+.tl .step::before{
+  content:'';position:absolute;top:2px;right:50%;transform:translateX(50%);
+  width:8px;height:8px;border-radius:50%;background:var(--surface-2);border:2px solid var(--border);
+}
+.tl .step.hit{color:var(--text-2)}
+.tl .step.hit::before{background:var(--accent);border-color:var(--accent)}
+.tl .line{position:absolute;top:5px;right:calc(50% + 8px);left:calc(-50% + 8px);height:2px;background:var(--border)}
+.tl .step.hit .line{background:var(--accent);opacity:.5}
+/* ---------- videos ---------- */
+.videos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.vcard{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.vthumb{position:relative;aspect-ratio:9/16;background:var(--surface-2)}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb .ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;color:var(--text-3);font-size:11px;text-align:center;padding:10px;
+}
+.badge{
+  position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;
+  border-radius:6px;padding:2.5px 8px;color:#fff;
+}
+.b-yt{background:var(--yt)}
+.b-fb{background:var(--fb)}
+.vdur{
+  position:absolute;bottom:8px;left:8px;font-size:10.5px;background:rgba(0,0,0,.72);
+  border-radius:5px;padding:1px 7px;font-variant-numeric:tabular-nums;
+}
+.vbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.vtitle{font-size:12.5px;font-weight:700;line-height:1.45;min-height:36px}
+.vstats{display:flex;gap:12px;font-size:11.5px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.vstats span{display:flex;align-items:center;gap:4px}
+.vtime{font-size:10.5px;color:var(--text-3)}
+/* ---------- charts row ---------- */
+.charts{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:14px}
+.chart{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;
+}
+.chart h3{font-size:13px;font-weight:700;margin-bottom:4px}
+.chart .sub{font-size:11px;color:var(--text-3);margin-bottom:10px}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--text-2);margin-bottom:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:5px}
+/* ---------- posts table ---------- */
+.ptable{width:100%;border-collapse:collapse;font-size:12.5px}
+.ptable th{
+  text-align:right;color:var(--text-3);font-weight:600;font-size:11px;
+  padding:8px 10px;border-bottom:1px solid var(--border);
+}
+.ptable td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.ptable tr:last-child td{border-bottom:none}
+.ptable .num{font-variant-numeric:tabular-nums}
+.tag-src{font-size:10.5px;border-radius:5px;padding:2px 8px;background:var(--surface-2);color:var(--text-2)}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--text-3);display:flex;justify-content:space-between}
+
+#gate{max-width:320px;margin:20vh auto;text-align:center}#gate input{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:10px;border-radius:9px;width:100%;margin:8px 0;font-family:inherit}
+#gate button{background:var(--accent);border:0;padding:10px;border-radius:9px;width:100%;font-weight:800;cursor:pointer;font-family:inherit}
+.empty{color:var(--text-3);font-size:12px;padding:30px 0;text-align:center}.cwrap{height:240px;position:relative}
+a.vcard{text-decoration:none;color:inherit}.vcard:hover,.pcard:hover{border-color:#3a4552}
+.pcard,.vcard{transition:border-color .12s ease}@media(max-width:1100px){.videos{grid-template-columns:repeat(3,1fr)}.projects{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.videos{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}body{padding:16px}}
+</style></head><body>
+<div id="gate"><h2>لوحة المشاريع</h2><input id="pw" type="password" placeholder="كلمة سر الماستر"><button onclick="unlock()">دخول</button><p id="err" style="color:var(--text-3);font-size:12px"></p></div>
+<div id="app" hidden>
+<div class="topbar"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div><div><h1>لوحة المشاريع</h1><small id="upd"></small></div></div><div class="master"><span class="dot"></span> حساب الماستر — متصل</div></div>
+<div class="kpis" id="kpis"></div>
+<div class="sec-head"><h2>المشاريع</h2><div class="tools" id="pf"></div></div><div class="projects" id="projects"></div>
+<div class="sec-head"><h2>الفيديوهات</h2><div class="tools" id="vf"></div></div><div class="videos" id="videos"></div>
+<div class="sec-head"><h2>الإحصائيات والمقارنات</h2></div><div class="charts"><div class="chart"><h3>المشاهدات عبر الوقت</h3><div class="sub">من سجل الإحصائيات الفعلي</div><div class="cwrap"><canvas id="c1"></canvas></div></div><div class="chart"><h3>مقارنة الفيديوهات</h3><div class="sub">الأعلى بالمشاهدات</div><div class="cwrap"><canvas id="c2"></canvas></div></div><div class="chart"><h3>توزيع المنصات</h3><div class="sub">مشاهدات كل منصة</div><div class="cwrap"><canvas id="c3"></canvas></div></div></div>
+<div class="sec-head"><h2>البوستات</h2></div><div class="chart" style="padding:6px 10px"><table class="ptable" id="posts"></table></div>
+<footer><span id="fnote"></span><span>نسخة 1</span></footer></div>
+<script>
+let D,pf='all',vf='all',charts=[];const B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(){try{const e=await(await fetch('data.enc.json?'+Date.now())).json();
+const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.value),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:B(e.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:B(e.iv)},k,B(e.ct))));
+localStorage.k=pw.value;gate.hidden=true;app.hidden=false;render()}catch(x){err.textContent='كلمة السر غلط'}}
+pw.addEventListener('keydown',e=>{if(e.key=='Enter')unlock()});if(localStorage.k){pw.value=localStorage.k;unlock()}
+const n=v=>v==null?'—':(v>=10000?(v/1000).toFixed(1)+'k':v.toLocaleString('en'));
+const pn=id=>(D.projects.find(p=>p.id==id)||{}).name||id;
+const ST={active:['st-active','نشط'],done:['st-done','منتهي ✓'],paused:['st-paused','متوقف مؤقتًا'],recurring:['st-active','متكرر']};
+const PL={YouTube:'yt',Facebook:'fb'};
+function chips(id,opts,cur,fn){document.getElementById(id).innerHTML=opts.map(([k,l])=>`<button class="chip-filter ${k==cur?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}
+function setP(k){pf=k;render()}function setV(k){vf=k;render()}
+function when(v){const sch=v.status!='published';return (sch?'مجدول ':'نُشر ')+v.published.replace('T',' ')}
+function render(){charts.forEach(c=>c.destroy());charts=[];
+upd.textContent='آخر تحديث: '+new Date(D.updated).toLocaleString('ar-EG')+' — بيتحدث من المشاريع أول بأول';
+const pub=D.videos.filter(v=>v.status=='published'),yv=pub.filter(v=>v.platform=='YouTube'&&v.views!=null),fv=pub.filter(v=>v.platform=='Facebook'&&v.views!=null);
+const sum=a=>a.length?a.reduce((s,v)=>s+v.views,0):null;
+kpis.innerHTML=[['ico-yt','▶','مشاهدات يوتيوب (فيديوهات منشورة)',n(sum(yv))],['ico-fb','f','مشاهدات فيسبوك (ريلز منشورة)',n(sum(fv))],['ico-vid','🎬','فيديوهات منشورة',pub.length],['ico-prj','◈','مشاريع نشطة',D.projects.filter(p=>p.status=='active').length]].map(k=>`<div class="kpi"><div class="label"><span class="ico ${k[0]}">${k[1]}</span> ${k[2]}</div><div class="value">${k[3]}</div></div>`).join('');
+chips('pf',[['all','الكل'],['active','نشط'],['done','منتهي']],pf,'setP');
+projects.innerHTML=D.projects.filter(p=>pf=='all'||p.status==pf).map(p=>{const s=ST[p.status],done=p.status=='done',vc=D.videos.filter(v=>v.project==p.id).length,pc=D.posts.filter(v=>v.project==p.id).length;
+return `<div class="pcard"><div class="row1"><div class="pname"><div class="pthumb" style="display:flex;align-items:center;justify-content:center;color:var(--text-3)">${p.name[0]}</div>${p.name}</div><span class="status ${s[0]}">${s[1]}</span></div>
+<div class="pmeta" style="color:var(--text-3)">${p.desc}</div><div class="pbar"><i class="${done?'done':''}" style="width:${done?100:p.progress}%"></i></div>
+<div class="pmeta"><span>التقدم <b>${done?100:p.progress}%</b></span><span>فيديوهات <b>${vc}</b> · بوستات <b>${pc}</b></span></div>
+<div class="tl">${p.milestones.map(m=>`<div class="step ${m.hit?'hit':''}">${m.label}</div>`).join('')}</div></div>`}).join('');
+chips('vf',[['all','الكل'],['YouTube','يوتيوب'],['Facebook','فيسبوك'],['top','الأعلى مشاهدة']],vf,'setV');
+let vs=D.videos.slice();if(vf=='top')vs=vs.filter(v=>v.views!=null).sort((a,b)=>b.views-a.views);else if(vf!='all')vs=vs.filter(v=>v.platform==vf);else vs.sort((a,b)=>(b.published>a.published?1:-1));
+videos.innerHTML=vs.map(v=>{const c=PL[v.platform];const t=v.thumb?`<img src="${v.thumb}" loading="lazy">`:`<div class="ph"><span style="font-size:34px;font-weight:800;color:var(--text-3)">${pn(v.project)[0]}</span>${v.status=='published'?'بدون صورة مصغرة':'لسه متنزلش'}</div>`;
+return `<a class="vcard" ${v.url?`href="${v.url}" target="_blank"`:''}><div class="vthumb">${t}<span class="badge b-${c}">${v.platform=='YouTube'?'يوتيوب':'فيسبوك'}</span></div><div class="vbody"><div class="vtitle">${v.title}</div><div class="vstats"><span>👁 ${n(v.views)}</span><span>❤ ${n(v.likes)}</span><span>💬 ${n(v.comments)}</span></div><div class="vtime">${when(v)} · ${pn(v.project)}</div></div></a>`}).join('');
+posts.innerHTML='<tr><th>البوست</th><th>المشروع</th><th>المنصة</th><th>الوقت</th><th>تفاعل</th></tr>'+D.posts.map(p=>`<tr><td><a href="${p.url}" target="_blank" style="color:inherit">${p.text}</a></td><td><span class="tag-src">${pn(p.project)}</span></td><td>${p.platform}</td><td class="num">${p.date}</td><td class="num">${n(p.reactions)}</td></tr>`).join('');
+fnote.textContent='الأرقام الفاضية (—) يعني لسه الإحصائية متجمعتش من المنصة. مفيش أرقام تقديرية.';
+Chart.defaults.color='#9AA4B2';Chart.defaults.borderColor='#262E38';Chart.defaults.font.family='Cairo';
+const empty=id=>{const c=document.getElementById(id).parentNode;c.innerHTML='<div class="empty">مفيش بيانات كفاية لسه، بتتجمع أول بأول</div>'};
+const tv=D.videos.filter(v=>v.views!=null).sort((a,b)=>b.views-a.views).slice(0,5);
+if(tv.length)charts.push(new Chart(c2,{type:'bar',data:{labels:tv.map(v=>v.title.slice(0,22)),datasets:[{data:tv.map(v=>v.views),backgroundColor:['#E8A33D','#E8A33Dd9','#E8A33Db3','#E8A33D8c','#E8A33D66'],borderRadius:4}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{position:'right'}}}})); else empty('c2');
+const h=D.history||[];if(h.length>1){const ds=[...new Set(h.map(x=>x.date))].sort();const sr=(pl,col)=>({label:pl,borderColor:col,backgroundColor:col+'22',fill:true,tension:0,borderWidth:2.2,pointRadius:2,data:ds.map(d=>h.filter(x=>x.date==d&&x.platform==pl&&(pf=='all'||x.project==pf)).reduce((s,x)=>s+x.views,0))});charts.push(new Chart(c1,{type:'line',data:{labels:ds,datasets:[sr('YouTube','#FF0033'),sr('Facebook','#1877F2')]},options:{maintainAspectRatio:false}}))}else empty('c1');
+const ys=sum(yv),fs=sum(fv);if(ys!=null||fs!=null)charts.push(new Chart(c3,{type:'doughnut',data:{labels:['يوتيوب','فيسبوك'],datasets:[{data:[ys||0,fs||0],backgroundColor:['#FF0033','#1877F2'],borderWidth:0}]},options:{cutout:'72%',maintainAspectRatio:false}}));else empty('c3');}
+</script></body></html>
