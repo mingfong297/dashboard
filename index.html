@@ -122,6 +122,7 @@ body{
 }
 .b-yt{background:var(--yt)}
 .b-fb{background:var(--fb)}
+.b-tt{background:#25f4ee;color:#000}
 .vdur{
   position:absolute;bottom:8px;left:8px;font-size:10.5px;background:rgba(0,0,0,.72);
   border-radius:5px;padding:1px 7px;font-variant-numeric:tabular-nums;
@@ -231,8 +232,8 @@ const TABS={projects:'المشاريع',videos:'الفيديوهات',posts:'ا�
 const ring=(p,sz,col)=>{const r=sz*0.4,c=2*Math.PI*r;return `<div class="ring" style="width:${sz}px;height:${sz}px"><svg width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#1C232D" stroke-width="${sz/10}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sz/10}" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}"/></svg><b>${p}%</b></div>`};
 const pcol=p=>p.status=='done'?'#3FB950':p.status=='paused'?'#6E7681':'#E8A33D';
 const pr=p=>p.status=='done'?100:p.progress;
-const vcard=v=>{const c=v.platform=='YouTube'?'yt':'fb';const t=v.thumb?`<img src="${v.thumb}" loading="lazy">`:`<div class="ph"><span style="font-size:34px;font-weight:800;color:var(--text-3)">${v.platform[0]}</span>${v.status=='published'?'بدون صورة مصغرة':'لسه متنزلش'}</div>`;
-return `<a class="vcard" ${v.url?`href="${v.url}" target="_blank"`:''}><div class="vthumb">${t}<span class="badge b-${c}">${v.platform=='YouTube'?'يوتيوب':'فيسبوك'}</span></div><div class="vbody"><div class="vtitle">${v.title}</div><div class="vstats"><span>👁 ${n(v.views)}</span><span>❤ ${n(v.likes)}</span><span>💬 ${n(v.comments)}</span></div><div class="vtime">${(v.status=='published'?'نُشر ':'مجدول ')+v.published.replace('T',' ')}</div></div></a>`};
+const vcard=v=>{const c=v.platform=='YouTube'?'yt':v.platform=='TikTok'?'tt':'fb';const t=v.thumb?`<img src="${v.thumb}" loading="lazy">`:`<div class="ph"><span style="font-size:34px;font-weight:800;color:var(--text-3)">${v.platform[0]}</span>${v.status=='published'?'بدون صورة مصغرة':'لسه متنزلش'}</div>`;
+return `<a class="vcard" ${v.url?`href="${v.url}" target="_blank"`:''}><div class="vthumb">${t}<span class="badge b-${c}">${v.platform=='YouTube'?'يوتيوب':v.platform=='TikTok'?'تيك توك':'فيسبوك'}</span></div><div class="vbody"><div class="vtitle">${v.title}</div><div class="vstats"><span>👁 ${n(v.views)}</span><span>❤ ${n(v.likes)}</span><span>💬 ${n(v.comments)}</span></div><div class="vtime">${(v.status=='published'?'نُشر ':'مجدول ')+v.published.replace('T',' ')}</div></div></a>`};
 const vsum=id=>D.videos.filter(v=>v.project==id&&v.views!=null).reduce((s,v)=>s+v.views,0);
 function render(){charts.forEach(c=>c.destroy());charts=[];
 upd.textContent='آخر تحديث: '+new Date(D.updated).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})+' — بيتحدث من المشاريع أول بأول';
