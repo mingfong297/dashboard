@@ -123,6 +123,49 @@ a{color:inherit}
 .result small{font-size:11px;color:var(--text-3);display:block}
 
 /* ---------- projects ---------- */
+/* ---------- library ---------- */
+.libbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.lib-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.icard{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+.icard:hover{transform:translateY(-2px);border-color:#D7DAFF;box-shadow:0 18px 36px -22px rgba(15,23,42,.45)}
+.ithumb{aspect-ratio:9/16;background:linear-gradient(160deg,#EEF1F6,#E2E8F2);position:relative;display:flex;align-items:center;justify-content:center}
+.ithumb.wide{aspect-ratio:16/10}
+.ithumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ithumb .ico2{font-size:24px;opacity:.35}
+.ithumb .tag2{position:absolute;top:8px;inset-inline-end:8px;font-size:9px;font-weight:800;background:rgba(255,255,255,.94);border-radius:6px;padding:2px 7px;color:var(--text-2)}
+.ibody{padding:9px 10px 11px}
+.ibody b{font-size:11.6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;font-weight:700}
+.ibody small{display:block;font-size:10.2px;color:var(--text-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#float{position:fixed;z-index:80;width:292px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 24px 60px -20px rgba(15,23,42,.45);padding:10px;display:none;pointer-events:none}
+#float .fimg{width:100%;height:148px;border-radius:9px;background:var(--bg-2);object-fit:cover;display:block}
+#float b{font-size:12.5px;display:block;margin-top:8px;line-height:1.55}
+#float p{font-size:11.3px;color:var(--text-2);margin-top:4px;line-height:1.7}
+#float .frow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#float .mchip{font-size:10px;font-weight:700;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:2px 7px;color:var(--text-2)}
+#modal{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px}
+#modal.on{display:flex}
+.mcard{background:#fff;border-radius:20px;max-width:840px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 40px 90px -30px rgba(15,23,42,.55);position:relative}
+.mhead{display:flex;gap:16px;padding:20px 22px;border-bottom:1px solid var(--border);align-items:flex-start}
+.mhead .mthumb{width:132px;height:196px;border-radius:12px;object-fit:cover;background:var(--bg-2);flex:none}
+.mhead h3{font-size:17px;font-weight:800;line-height:1.55}
+.mhead .msub{font-size:12px;color:var(--text-3);margin-top:5px}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 22px 4px}
+.mstat{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.mstat span{font-size:10.5px;color:var(--text-3);display:block}
+.mstat b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.mbody{padding:8px 22px 22px}
+.mbody p{font-size:13px;color:#2B3444;line-height:1.95}
+.mbody .sec{font-size:11px;font-weight:800;color:var(--text-3);margin:16px 0 8px}
+.mnodes{display:flex;gap:6px;flex-wrap:wrap}
+.mnode{font-size:11.5px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:4px 11px;cursor:pointer}
+.mnode:hover{border-color:#D7DAFF;background:var(--accent-soft)}
+.mclose{position:absolute;top:12px;inset-inline-start:12px;background:#fff;border:1px solid var(--border);border-radius:9px;width:30px;height:30px;cursor:pointer;font-size:15px;color:var(--text-2);z-index:2}
+.mlink{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:var(--accent);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:9px 15px;border-radius:10px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.strip .sc{border:1px solid var(--border);border-radius:9px;overflow:hidden;cursor:pointer;background:var(--surface-2)}
+.strip .sc img{width:100%;height:56px;object-fit:cover;display:block;background:#E8ECF3}
+.strip .sc .si2{width:100%;height:56px;display:flex;align-items:center;justify-content:center;background:#EDF0F5;font-size:16px;opacity:.5}
+.strip .sc span{display:block;font-size:9.3px;padding:4px 5px;color:var(--text-2);line-height:1.35;height:30px;overflow:hidden}
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:.16s}
 .pcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 18px 40px -22px rgba(15,23,42,.35)}
@@ -258,6 +301,12 @@ table.ptable td b{color:var(--text)}
     <div class="videos" id="videos"></div>
   </section>
 
+  <section id="tab-library" hidden>
+    <div class="sec-head"><h2>المكتبة</h2><span class="muted" id="libCount"></span></div>
+    <div class="libbar" id="libFilters"></div>
+    <div class="lib-grid" id="libGrid"></div>
+  </section>
+
   <section id="tab-posts" hidden>
     <div class="sec-head"><h2>البوستات</h2><span class="muted">كل منشور بمشروعه ومنصته</span></div>
     <div class="panel" style="overflow:hidden"><table class="ptable" id="posts"></table></div>
@@ -317,25 +366,30 @@ async function boot(){
   $('kPub').textContent=pub.length;$('kPubHint').textContent=(D.videos||[]).length+' فيديو إجمالًا';
   const yt=(D.videos||[]).filter(v=>v.platform==='YouTube').reduce((s,v)=>s+(v.views||0),0);$('kYt').textContent=yt>=1000?(yt/1000).toFixed(1)+'k':yt;
   $('kIdeas').textContent=NODES.filter(n=>n.ty==='idea'||n.ty==='decision').length;
-  buildTabs();buildFilters();buildLegend();renderGraph();renderProjects();renderVideos();renderPosts();renderReview();renderCharts();
+  buildItems();buildTabs();buildFilters();buildLegend();renderGraph();renderProjects();renderVideos();renderPosts();renderReview();renderLibrary();renderCharts();
   if(D.focus&&D.focus[0])selectNode(D.focus[0].id);
 }
 
 /* ---------- tabs ---------- */
 async function mergeStats(){try{const r=await fetch('stats.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const s=await r.json();
-  if(Array.isArray(s.videos)){const idx={};D.videos.forEach(v=>{if(v.url)idx[v.url]=v;if(v.title)idx['t:'+v.title]=v});
-    s.videos.forEach(nv=>{const v=idx[nv.url]||idx['t:'+nv.title];if(v){['views','likes','comments','status','thumb'].forEach(f=>{if(nv[f]!=null)v[f]=nv[f]})}})}
+  const idx={};D.videos.forEach(v=>{const id=yid(v);if(id)idx['id:'+id]=v;if(v.url)idx[v.url]=v;if(v.title)idx['t:'+v.title]=v});
+  (s.videos||[]).forEach(nv=>{const id=yid(nv);const v=idx['id:'+id]||idx[nv.url]||idx['t:'+nv.title];
+    if(v){['views','likes','comments','status','thumb'].forEach(f=>{if(nv[f]!=null)v[f]=nv[f]})}
+    else if(nv.title||nv.url){const proj=nv.project||(/[\u0600-\u06FF]/.test(nv.title||'')?'yrr':'qc');
+      const o={project:proj,title:nv.title||'',platform:nv.platform||'YouTube',kind:nv.kind||'short',status:nv.status||'published',
+        published:nv.published||(s.updated||new Date().toISOString()).slice(0,10),url:nv.url||'',thumb:'',views:nv.views==null?null:nv.views,likes:nv.likes==null?null:nv.likes,comments:nv.comments==null?null:nv.comments};
+      D.videos.push(o);if(id)idx['id:'+id]=o;idx[o.url]=o;idx['t:'+o.title]=o;}});
   if(Array.isArray(s.history)&&s.history.length)D.history=s.history;
   if(s.updated)D.updated=s.updated;
 }catch(e){}}
-const TABS=[['brain','العقل',()=>NODES.length],['projects','المشاريع',()=>D.projects.length],['videos','الفيديوهات',()=>D.videos.length],['posts','البوستات',()=>(D.posts||[]).length],['compare','المقارنات',null],['review','مراجعة اليوم',()=>D.focus?D.focus.length:0]];
+const TABS=[['brain','العقل',()=>NODES.length],['projects','المشاريع',()=>D.projects.length],['videos','الفيديوهات',()=>D.videos.length],['posts','البوستات',()=>(D.posts||[]).length],['library','المكتبة',()=>ITEMS.length],['compare','المقارنات',null],['review','مراجعة اليوم',()=>D.focus?D.focus.length:0]];
 let tab='brain';
 function buildTabs(){
   $('tabs').innerHTML=TABS.map(([id,label,c])=>`<button class="${id===tab?'on':''}" data-t="${id}" onclick="go('${id}')">${label}${c?`<span class="cnt">${c()}</span>`:''}</button>`).join('');
 }
 function go(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  ['brain','projects','videos','posts','compare','review'].forEach(x=>$('tab-'+x).hidden=(x!==t));
-  if(t==='brain')fitGraph();if(t==='compare')renderCharts(true);if(t==='videos')renderVideos();}
+  ['brain','projects','videos','posts','library','compare','review'].forEach(x=>$('tab-'+x).hidden=(x!==t));
+  if(t==='brain')fitGraph();if(t==='compare')renderCharts(true);if(t==='videos')renderVideos();if(t==='library')renderLibrary();}
 
 /* ---------- graph ---------- */
 let simN=[],svg,view={x:0,y:0,k:1};
@@ -416,6 +470,7 @@ function selectNode(id){
     <div class="n-sum">${esc(n.s||'')}</div>
     ${(n.tags&&n.tags.length)?`<div class="tags">${n.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
     ${links.length?`<div class="n-sec">مرتبط بـ ${links.length}</div><div class="n-links">${links.map(l=>{const lc=TYPES[l.n?l.n.ty:'']||['','#9AA3B2'];return `<div class="n-link" onclick="selectNode('${l.id}')"><span class="d" style="background:${lc[1]}"></span><span>${esc(l.n?l.n.t:l.id)}</span><span class="rel">${esc(l.r||'')}</span></div>`}).join('')}</div>`:''}
+    ${(()=>{const li=itemsFor(id);if(!li.length)return '';const show=li.slice(0,6);return `<div class="n-sec">حاجات مرتبطة (${li.length})</div><div class="strip">${show.map(x=>`<div class="sc" onclick="openItem(ITEMS.find(y=>y.id==='${x.id}'))">${x.thumb?`<img src="${esc(x.thumb)}" alt="">`:`<div class="si2">${ITYPES[x.ty]?ITYPES[x.ty][1]:'•'}</div>`}<span>${esc(x.t)}</span></div>`).join('')}</div>${li.length>6?`<div class="n-link" style="margin-top:7px" onclick="setLibNode('${id}')"><span>شوف كل الـ${li.length} في المكتبة</span><span class="rel">←</span></div>`:''}`})()}
     ${n.src?`<div class="src">المصدر: ${esc(n.src)}</div>`:''}`;
   highlight(id);
   if(tab!=='brain')go('brain');
@@ -501,4 +556,75 @@ function renderCharts(force){
     return `<tr><td><b>${esc(p.name)}</b></td><td>${(ST[p.status]||[p.status])[0]}</td><td class="num">${p.progress||0}%</td><td class="num">${vs.length}</td><td class="num">${pb}</td><td class="num">${vs.length-pb}</td><td class="num">${(D.posts||[]).filter(x=>x.project===p.id).length}</td><td class="num">${hv?nf(vs.reduce((s,v)=>s+(v.views||0),0)):'—'}</td></tr>`}).join('');
   $('cmp').innerHTML=`<tr><th>المشروع</th><th>الحالة</th><th>التقدم</th><th>فيديوهات</th><th>منشور</th><th>مجدول</th><th>بوستات</th><th>مشاهدات</th></tr>`+rows;
 }
+
+/* ================= library / items ================= */
+const ITYPES={video:['فيديو','🎬'],post:['بوست','📝'],channel:['قناة/صفحة','📺'],site:['موقع','🌐'],campaign:['حملة','📣'],design:['تصميم/أصل','🎨']};
+let ITEMS=[],libType='all',libNode=null;
+function buildItems(){
+  ITEMS=[];
+  (D.videos||[]).forEach((v,i)=>ITEMS.push({id:'v'+i,ty:'video',t:v.title||'فيديو',sub:(v.platform||'YouTube')+(v.status==='published'?' · منشور':' · مجدول'),
+    url:v.url,thumb:thumbOf(v),d:v.published,m:{'مشاهدات':v.views,'لايكات':v.likes,'تعليقات':v.comments},n:[v.project],project:v.project,
+    desc:'فيديو على '+ (v.platform||'YouTube') + (v.published?' — نُشر '+v.published:'') + '، تابع لمشروع ' + (projName(v.project)||v.project) + '.'}));
+  (D.posts||[]).forEach((p,i)=>ITEMS.push({id:'p'+i,ty:'post',t:p.text||'بوست',sub:(p.platform||'')+' · بوست',url:p.url,d:p.date,
+    m:{'تفاعل':p.reactions},n:[p.project],project:p.project,desc:'بوست على '+(p.platform||'')+' لمشروع '+(projName(p.project)||p.project)+'.'}));
+  (D.items||[]).forEach(x=>ITEMS.push({id:x.id,ty:x.ty,t:x.t,sub:x.sub,url:x.url,thumb:x.thumb,d:x.d,m:x.m||{},n:x.n||[],project:(x.n||[])[1]||(x.n||[])[0],desc:x.desc||''}));
+}
+function projName(id){const p=(D.projects||[]).find(x=>x.id===id);return p?p.name:''}
+function itemsFor(nodeId){return ITEMS.filter(it=>(it.n||[]).includes(nodeId))}
+function renderLibrary(){
+  const types=[['all','كل الحاجات']].concat(Object.keys(ITYPES).map(k=>[k,ITYPES[k][0]]));
+  const counts={all:ITEMS.length};ITEMS.forEach(i=>counts[i.ty]=(counts[i.ty]||0)+1);
+  let bar=types.filter(([k])=>k==='all'||counts[k]).map(([k,l])=>`<button class="fchip ${libType===k?'on':'off'}" onclick="setLibType('${k}')">${l} ${counts[k]||0}</button>`).join('');
+  if(libNode&&NBY[libNode])bar+=`<button class="fchip on" onclick="setLibNode(null)">${esc(NBY[libNode].t)} ✕</button>`;
+  $('libFilters').innerHTML=bar;
+  let list=ITEMS.filter(it=>(libType==='all'||it.ty===libType)&&(!libNode||(it.n||[]).includes(libNode)));
+  list.sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  $('libCount').textContent=list.length+' حاجة'+(libNode?' مرتبطة بـ '+NBY[libNode].t:'');
+  $('libGrid').innerHTML=list.map(it=>{
+    const wide=it.ty!=='video';
+    const th=it.thumb?`<img loading="eager" referrerpolicy="no-referrer" src="${esc(it.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="ico2">${ITYPES[it.ty]?ITYPES[it.ty][1]:'•'}</div>`;
+    return `<div class="icard" data-id="${it.id}"><div class="ithumb ${wide?'wide':''}">${th}<span class="tag2">${ITYPES[it.ty]?ITYPES[it.ty][0]:it.ty}</span></div>
+      <div class="ibody"><b>${esc(it.t)}</b><small>${esc(it.sub||'')}</small></div></div>`}).join('')||'<div class="empty">مفيش حاجات في القسم ده</div>';
+  $('libGrid').querySelectorAll('.icard').forEach(el=>{
+    const it=ITEMS.find(x=>x.id===el.dataset.id);
+    el.addEventListener('mouseenter',e=>showFloat(it,el));
+    el.addEventListener('mouseleave',hideFloat);
+    el.addEventListener('click',()=>openItem(it));
+  });
+}
+function setLibType(t){libType=t;renderLibrary()}
+function setLibNode(n){libNode=n;libType='all';go('library')}
+function showFloat(it,el){
+  const f=$('float');if(!f||!it)return;
+  const th=it.thumb?`<img class="fimg" src="${esc(it.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="fimg" style="display:flex;align-items:center;justify-content:center;font-size:26px;opacity:.35">${ITYPES[it.ty]?ITYPES[it.ty][1]:'•'}</div>`;
+  const ms=Object.entries(it.m||{}).filter(([k,v])=>v!=null).slice(0,3).map(([k,v])=>`<span class="mchip">${esc(k)}: ${nf(v)}</span>`).join('');
+  f.innerHTML=th+`<b>${esc(it.t)}</b><p>${esc((it.desc||it.sub||'').slice(0,120))}</p><div class="frow">${ms}<span class="mchip">اضغط للتفاصيل</span></div>`;
+  const r=el.getBoundingClientRect();
+  f.style.display='block';
+  let x=r.left+r.width/2-146, y=r.top-10;
+  x=Math.max(10,Math.min(window.innerWidth-306,x));
+  const fh=f.offsetHeight||240;
+  if(y-fh<10)y=r.bottom+10; else y=y-fh;
+  f.style.left=x+'px';f.style.top=Math.max(10,y)+'px';
+}
+function hideFloat(){const f=$('float');if(f)f.style.display='none'}
+function openItem(it){
+  if(!it)return;hideFloat();
+  const th=it.thumb?`<img class="mthumb" src="${esc(it.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="mthumb" style="display:flex;align-items:center;justify-content:center;font-size:30px;opacity:.35">${ITYPES[it.ty]?ITYPES[it.ty][1]:'•'}</div>`;
+  const stats=[['النوع',ITYPES[it.ty]?ITYPES[it.ty][0]:it.ty],['التاريخ',it.d||'—'],['المشروع',projName(it.project)||'—']]
+    .concat(Object.entries(it.m||{}).filter(([k,v])=>v!=null).map(([k,v])=>[k,nf(v)]));
+  const nodes=(it.n||[]).filter(id=>NBY[id]).map(id=>`<span class="mnode" onclick="selectNode('${id}');closeModal()">${esc(NBY[id].t)}</span>`).join('');
+  const sib=ITEMS.filter(x=>x.id!==it.id&&(x.n||[]).some(n=>(it.n||[]).includes(n))).slice(0,6);
+  $('mcard').innerHTML=`<button class="mclose" onclick="closeModal()">✕</button>
+    <div class="mhead">${th}<div class="mt"><h3>${esc(it.t)}</h3><div class="msub">${esc(it.sub||'')}</div>
+      ${it.url?`<a class="mlink" href="${esc(it.url)}" target="_blank" rel="noopener">افتح على المنصة ←</a>`:''}</div></div>
+    <div class="mstats">${stats.map(([k,v])=>`<div class="mstat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    <div class="mbody"><p>${esc(it.desc||'')}</p>
+      ${nodes?`<div class="sec">مرتبط بالعقل</div><div class="mnodes">${nodes}</div>`:''}
+      ${sib.length?`<div class="sec">حاجات تانية قريبة</div><div class="strip">${sib.map(x=>`<div class="sc" onclick="openItem(ITEMS.find(y=>y.id==='${x.id}'))">${x.thumb?`<img src="${esc(x.thumb)}" alt="">`:`<div class="si2">${ITYPES[x.ty]?ITYPES[x.ty][1]:'•'}</div>`}<span>${esc(x.t)}</span></div>`).join('')}</div>`:''}
+    </div>`;
+  $('modal').classList.add('on');
+}
+function closeModal(){$('modal').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 </script></body></html>
