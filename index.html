@@ -314,7 +314,7 @@ function boot(){
   $('kProjects').textContent=act;$('kProjectsHint').textContent=(D.projects||[]).length+' مشروع في العقل';
   const pub=(D.videos||[]).filter(v=>v.status==='published');
   $('kPub').textContent=pub.length;$('kPubHint').textContent=(D.videos||[]).length+' فيديو إجمالًا';
-  const yt=(D.videos||[]).reduce((s,v)=>s+(v.views||0),0);$('kYt').textContent=yt>=1000?(yt/1000).toFixed(1)+'k':yt;
+  const yt=(D.videos||[]).filter(v=>v.platform==='YouTube').reduce((s,v)=>s+(v.views||0),0);$('kYt').textContent=yt>=1000?(yt/1000).toFixed(1)+'k':yt;
   $('kIdeas').textContent=NODES.filter(n=>n.ty==='idea'||n.ty==='decision').length;
   buildTabs();buildFilters();buildLegend();renderGraph();renderProjects();renderVideos();renderPosts();renderReview();renderCharts();
   if(D.focus&&D.focus[0])selectNode(D.focus[0].id);
@@ -328,7 +328,7 @@ function buildTabs(){
 }
 function go(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   ['brain','projects','videos','posts','compare','review'].forEach(x=>$('tab-'+x).hidden=(x!==t));
-  if(t==='brain')fitGraph();if(t==='compare')renderCharts(true);}
+  if(t==='brain')fitGraph();if(t==='compare')renderCharts(true);if(t==='videos')renderVideos();}
 
 /* ---------- graph ---------- */
 let simN=[],svg,view={x:0,y:0,k:1};
@@ -363,12 +363,18 @@ function renderGraph(){
     simN.forEach(n=>{n.vx+=(W/2-n.x)*0.0016*alpha;n.vy+=(H/2-n.y)*0.0016*alpha;n.vx*=0.86;n.vy*=0.86;n.x+=n.vx;n.y+=n.vy;
       const m=44;n.x=Math.max(m,Math.min(W-m,n.x));n.y=Math.max(m,Math.min(H-m,n.y));});
   }
+  // fit the cloud into the panel with padding
+  let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+  simN.forEach(n=>{minx=Math.min(minx,n.x);miny=Math.min(miny,n.y);maxx=Math.max(maxx,n.x);maxy=Math.max(maxy,n.y)});
+  const pad=72,bw=Math.max(1,maxx-minx),bh=Math.max(1,maxy-miny);
+  const sc=Math.min((W-2*pad)/bw,(H-2*pad)/bh,1.7);
+  simN.forEach(n=>{n.x=pad+(n.x-minx)*sc+((W-2*pad)-bw*sc)/2;n.y=pad+(n.y-miny)*sc+((H-2*pad)-bh*sc)/2;});
   const maxDeg=Math.max(1,...simN.map(n=>n.deg));
   const R=n=>7+Math.min(11,(n.deg/maxDeg)*11)+(n.ty==='project'?3:0);
   let g=`<g id="gv">`;
   g+=L.map(l=>`<line class="glink" data-a="${l.s.id}" data-b="${l.t.id}" x1="${l.s.x.toFixed(1)}" y1="${l.s.y.toFixed(1)}" x2="${l.t.x.toFixed(1)}" y2="${l.t.y.toFixed(1)}"/>`).join('');
-  g+=simN.map(n=>{const c=TYPES[n.ty]||['','#888','#eee'];const r=R(n);const show=n.deg>=4||n.ty==='project'||r>12;
-    return `<g class="gnode" data-id="${n.id}" transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="${c[1]}" fill-opacity="0.92"/><circle r="${(r+3.5).toFixed(1)}" fill="none" stroke="${c[1]}" stroke-opacity="0.16" stroke-width="2"/>${show?`<text y="${(r+14).toFixed(1)}" text-anchor="middle">${esc(n.t.length>22?n.t.slice(0,21)+'…':n.t)}</text>`:''}</g>`}).join('');
+  g+=simN.map(n=>{const c=TYPES[n.ty]||['','#888','#eee'];const r=R(n);const show=n.deg>=6||n.ty==='project'||n.ty==='person';
+    return `<g class="gnode" data-id="${n.id}" transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="${c[1]}" fill-opacity="0.92"/><circle r="${(r+3.5).toFixed(1)}" fill="none" stroke="${c[1]}" stroke-opacity="0.16" stroke-width="2"/>${show?`<text y="${(r+14).toFixed(1)}" text-anchor="middle">${esc(n.t.length>18?n.t.slice(0,17)+'…':n.t)}</text>`:''}</g>`}).join('');
   g+=`</g>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
   svg.querySelectorAll('.gnode').forEach(el=>{
@@ -442,7 +448,7 @@ function renderVideos(){
   $('vFilters').innerHTML=`<button class="fchip ${vFilter==='all'?'on':'off'}" onclick="setVF('all')">الكل</button>`+P.map(p=>`<button class="fchip ${vFilter===p.id?'on':'off'}" onclick="setVF('${p.id}')">${esc(p.name)}</button>`).join('');
   const V=(D.videos||[]).filter(v=>vFilter==='all'||v.project===vFilter).slice().sort((a,b)=>(b.published||'').localeCompare(a.published||''));
   $('videos').innerHTML=V.map(v=>`<div class="vcard">
-    <div class="vthumb">${v.thumb?`<img loading="lazy" src="${esc(v.thumb)}" alt="">`:`<div class="ph">مفيش صورة</div>`}<span class="badge ${v.status==='published'?'pub':'sch'}">${v.status==='published'?'منشور':'مجدول'}</span></div>
+    <div class="vthumb">${v.thumb?`<img loading="eager" referrerpolicy="no-referrer" src="${esc(v.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="ph">مفيش صورة</div>`}<span class="badge ${v.status==='published'?'pub':'sch'}">${v.status==='published'?'منشور':'مجدول'}</span></div>
     <div class="vbody"><div class="vtitle">${esc(v.title)}</div>
     <div class="vmeta"><span>${esc(v.platform||'')}</span><span><b>${v.views==null?'—':nf(v.views)}</b> مشاهدة</span></div>
     ${v.url?`<a href="${esc(v.url)}" target="_blank" style="font-size:10.5px;color:var(--accent);font-weight:700;text-decoration:none">افتح الفيديو ←</a>`:''}
