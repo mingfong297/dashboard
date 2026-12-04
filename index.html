@@ -605,11 +605,14 @@ function showFloat(it,el){
   f.innerHTML=th+`<b>${esc(it.t)}</b><p>${esc((it.desc||it.sub||'').slice(0,120))}</p><div class="frow">${ms}<span class="mchip">اضغط للتفاصيل</span></div>`;
   const r=el.getBoundingClientRect();
   f.style.display='block';
-  const fh=f.offsetHeight||300, vw=window.innerWidth, vh=window.innerHeight;
-  let x,y;
-  if(r.top-fh-12>=10){y=r.top-fh-12;x=r.left+r.width/2-146;}
-  else{y=Math.max(10,Math.min(vh-fh-12,r.top));x=(r.left-306>=10)?r.left-306:r.right+12;}
-  x=Math.max(10,Math.min(vw-306,x));
+  const fw=292, fh=f.offsetHeight||300, vw=window.innerWidth, vh=window.innerHeight;
+  let x=r.left-fw-14;
+  if(x<10) x=r.right+14;
+  if(x+fw>vw-10) x=vw-fw-10;
+  x=Math.max(10,x);
+  let y=r.top;
+  if(y+fh>vh-10) y=vh-fh-10;
+  if(y<10) y=10;
   f.style.left=x+'px';f.style.top=y+'px';
 }
 function hideFloat(){const f=$('float');if(f)f.style.display='none'}
