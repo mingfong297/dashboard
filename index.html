@@ -382,7 +382,7 @@ async function mergeStats(){try{const r=await fetch('stats.json?'+Date.now(),{ca
     if(v){['views','likes','comments','status','thumb'].forEach(f=>{if(nv[f]!=null)v[f]=nv[f]})}
     else if(nv.title||nv.url){const proj=projIdOf(nv.project)||(/[\u0600-\u06FF]/.test(nv.title||'')?'yrr':'qc');
       const o={project:proj,title:nv.title||'',platform:nv.platform||'YouTube',kind:nv.kind||'short',status:nv.status||'published',
-        published:nv.published||(s.updated||new Date().toISOString()).slice(0,10),url:nv.url||'',thumb:(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''),views:nv.views==null?null:nv.views,likes:nv.likes==null?null:nv.likes,comments:nv.comments==null?null:nv.comments};
+        published:nv.published||(s.updated||new Date().toISOString()).slice(0,10),url:nv.url||'',thumb:(nv.thumb||(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'')),views:nv.views==null?null:nv.views,likes:nv.likes==null?null:nv.likes,comments:nv.comments==null?null:nv.comments};
       D.videos.push(o);if(id)idx['id:'+id]=o;idx[o.url]=o;idx['t:'+o.title]=o;}});
   if(Array.isArray(s.history)&&s.history.length)D.history=s.history;
   if(s.updated)D.updated=s.updated;
