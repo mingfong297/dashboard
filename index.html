@@ -515,7 +515,7 @@ let vFilter='all';
 function renderVideos(){
   const P=D.projects||[];
   $('vFilters').innerHTML=`<button class="fchip ${vFilter==='all'?'on':'off'}" onclick="setVF('all')">الكل</button>`+P.map(p=>`<button class="fchip ${vFilter===p.id?'on':'off'}" onclick="setVF('${p.id}')">${esc(p.name)}</button>`).join('');
-  const V=(D.videos||[]).filter(v=>vFilter==='all'||v.project===vFilter).slice().sort((a,b)=>(b.published||'').localeCompare(a.published||''));
+  const V=(D.videos||[]).filter(v=>vFilter==='all'||v.project===vFilter).slice().sort((a,b)=>dkey(b.published).localeCompare(dkey(a.published)));
   $('videos').innerHTML=V.map(v=>`<div class="vcard">
     <div class="vthumb">${thumbOf(v)?`<img loading="eager" referrerpolicy="no-referrer" src="${esc(thumbOf(v))}" alt="" onerror="this.style.display='none'">`:`<div class="ph">مفيش صورة</div>`}<span class="badge ${v.status==='published'?'pub':'sch'}">${v.status==='published'?'منشور':'مجدول'}</span></div>
     <div class="vbody"><div class="vtitle">${esc(v.title)}</div>
@@ -568,12 +568,14 @@ let ITEMS=[],libType='all',libNode=null;
 function buildItems(){
   ITEMS=[];
   (D.videos||[]).forEach((v,i)=>ITEMS.push({id:'v'+i,ty:'video',t:v.title||'فيديو',sub:(v.platform||'YouTube')+(v.status==='published'?' · منشور':' · مجدول'),
-    url:v.url,thumb:thumbOf(v),d:v.published,m:{'مشاهدات':v.views,'لايكات':v.likes,'تعليقات':v.comments},n:[v.project],project:v.project,
-    desc:'فيديو على '+ (v.platform||'YouTube') + (v.published?' — نُشر '+v.published:'') + '، تابع لمشروع ' + (projName(v.project)||v.project) + '.'}));
+    url:v.url,thumb:thumbOf(v),d:dkey(v.published),m:{'مشاهدات':v.views,'لايكات':v.likes,'تعليقات':v.comments},n:[v.project],project:v.project,
+    desc:'فيديو على '+ (v.platform||'YouTube') + (v.published?' — نُشر '+fdate(v.published):'') + '، تابع لمشروع ' + (projName(v.project)||v.project) + '.'}));
   (D.posts||[]).forEach((p,i)=>ITEMS.push({id:'p'+i,ty:'post',t:p.text||'بوست',sub:(p.platform||'')+' · بوست',url:p.url,d:p.date,
     m:{'تفاعل':p.reactions},n:[p.project],project:p.project,desc:'بوست على '+(p.platform||'')+' لمشروع '+(projName(p.project)||p.project)+'.'}));
   (D.items||[]).forEach(x=>ITEMS.push({id:x.id,ty:x.ty,t:x.t,sub:x.sub,url:x.url,thumb:x.thumb,d:x.d,m:x.m||{},n:x.n||[],project:(x.n||[])[1]||(x.n||[])[0],desc:x.desc||''}));
 }
+function dkey(s){if(!s)return '';const t=Date.parse(s);return isNaN(t)?String(s):new Date(t).toISOString().slice(0,10)}
+function fdate(s){if(!s)return '—';const t=Date.parse(s);return isNaN(t)?String(s):new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function projName(id){const p=(D.projects||[]).find(x=>x.id===id);return p?p.name:''}
 function itemsFor(nodeId){return ITEMS.filter(it=>(it.n||[]).includes(nodeId))}
 function renderLibrary(){
@@ -583,7 +585,7 @@ function renderLibrary(){
   if(libNode&&NBY[libNode])bar+=`<button class="fchip on" onclick="setLibNode(null)">${esc(NBY[libNode].t)} ✕</button>`;
   $('libFilters').innerHTML=bar;
   let list=ITEMS.filter(it=>(libType==='all'||it.ty===libType)&&(!libNode||(it.n||[]).includes(libNode)));
-  list.sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  list.sort((a,b)=>dkey(b.d).localeCompare(dkey(a.d)));
   $('libCount').textContent=list.length+' حاجة'+(libNode?' مرتبطة بـ '+NBY[libNode].t:'');
   $('libGrid').innerHTML=list.map(it=>{
     const wide=it.ty!=='video';
@@ -620,7 +622,7 @@ function hideFloat(){const f=$('float');if(f)f.style.display='none'}
 function openItem(it){
   if(!it)return;hideFloat();
   const th=it.thumb?`<img class="mthumb" src="${esc(it.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="mthumb small">${ITYPES[it.ty]?ITYPES[it.ty][1]:'•'}</div>`;
-  const stats=[['النوع',ITYPES[it.ty]?ITYPES[it.ty][0]:it.ty],['التاريخ',it.d||'—'],['المشروع',projName(it.project)||'—']]
+  const stats=[['النوع',ITYPES[it.ty]?ITYPES[it.ty][0]:it.ty],['التاريخ',fdate(it.d)],['المشروع',projName(it.project)||'—']]
     .concat(Object.entries(it.m||{}).filter(([k,v])=>v!=null).map(([k,v])=>[k,nf(v)]));
   const nodes=(it.n||[]).filter(id=>NBY[id]).map(id=>`<span class="mnode" onclick="selectNode('${id}');closeModal()">${esc(NBY[id].t)}</span>`).join('');
   const sib=ITEMS.filter(x=>x.id!==it.id&&(x.n||[]).some(n=>(it.n||[]).includes(n))).slice(0,6);
