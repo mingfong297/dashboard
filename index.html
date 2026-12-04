@@ -147,6 +147,7 @@ a{color:inherit}
 .mcard{background:#fff;border-radius:20px;max-width:840px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 40px 90px -30px rgba(15,23,42,.55);position:relative}
 .mhead{display:flex;gap:16px;padding:20px 22px;border-bottom:1px solid var(--border);align-items:flex-start}
 .mhead .mthumb{width:132px;height:196px;border-radius:12px;object-fit:cover;background:var(--bg-2);flex:none}
+.mhead .mthumb.small{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;opacity:.6;background:var(--surface-2);border:1px solid var(--border);object-fit:contain}
 .mhead h3{font-size:17px;font-weight:800;line-height:1.55}
 .mhead .msub{font-size:12px;color:var(--text-3);margin-top:5px}
 .mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 22px 4px}
@@ -614,7 +615,7 @@ function showFloat(it,el){
 function hideFloat(){const f=$('float');if(f)f.style.display='none'}
 function openItem(it){
   if(!it)return;hideFloat();
-  const th=it.thumb?`<img class="mthumb" src="${esc(it.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="mthumb" style="display:flex;align-items:center;justify-content:center;font-size:30px;opacity:.35">${ITYPES[it.ty]?ITYPES[it.ty][1]:'•'}</div>`;
+  const th=it.thumb?`<img class="mthumb" src="${esc(it.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="mthumb small">${ITYPES[it.ty]?ITYPES[it.ty][1]:'•'}</div>`;
   const stats=[['النوع',ITYPES[it.ty]?ITYPES[it.ty][0]:it.ty],['التاريخ',it.d||'—'],['المشروع',projName(it.project)||'—']]
     .concat(Object.entries(it.m||{}).filter(([k,v])=>v!=null).map(([k,v])=>[k,nf(v)]));
   const nodes=(it.n||[]).filter(id=>NBY[id]).map(id=>`<span class="mnode" onclick="selectNode('${id}');closeModal()">${esc(NBY[id].t)}</span>`).join('');
