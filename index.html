@@ -449,13 +449,15 @@ function renderProjects(){
 }
 
 /* ---------- videos ---------- */
+const yid=v=>{const m=(v.url||'').match(/(?:v=|shorts\/|youtu\.be\/)([\w-]{11})/)||(v.thumb||'').match(/\/vi\/([\w-]{11})/);return m?m[1]:null};
+const thumbOf=v=>{const id=yid(v);return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':(v.thumb||'')};
 let vFilter='all';
 function renderVideos(){
   const P=D.projects||[];
   $('vFilters').innerHTML=`<button class="fchip ${vFilter==='all'?'on':'off'}" onclick="setVF('all')">الكل</button>`+P.map(p=>`<button class="fchip ${vFilter===p.id?'on':'off'}" onclick="setVF('${p.id}')">${esc(p.name)}</button>`).join('');
   const V=(D.videos||[]).filter(v=>vFilter==='all'||v.project===vFilter).slice().sort((a,b)=>(b.published||'').localeCompare(a.published||''));
   $('videos').innerHTML=V.map(v=>`<div class="vcard">
-    <div class="vthumb">${v.thumb?`<img loading="eager" referrerpolicy="no-referrer" src="${esc(v.thumb)}" alt="" onerror="this.style.display='none'">`:`<div class="ph">مفيش صورة</div>`}<span class="badge ${v.status==='published'?'pub':'sch'}">${v.status==='published'?'منشور':'مجدول'}</span></div>
+    <div class="vthumb">${thumbOf(v)?`<img loading="eager" referrerpolicy="no-referrer" src="${esc(thumbOf(v))}" alt="" onerror="this.style.display='none'">`:`<div class="ph">مفيش صورة</div>`}<span class="badge ${v.status==='published'?'pub':'sch'}">${v.status==='published'?'منشور':'مجدول'}</span></div>
     <div class="vbody"><div class="vtitle">${esc(v.title)}</div>
     <div class="vmeta"><span>${esc(v.platform||'')}</span><span><b>${v.views==null?'—':nf(v.views)}</b> مشاهدة</span></div>
     ${v.url?`<a href="${esc(v.url)}" target="_blank" style="font-size:10.5px;color:var(--accent);font-weight:700;text-decoration:none">افتح الفيديو ←</a>`:''}
