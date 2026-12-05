@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T23:17:38+02:00",
+ "updated": "2026-12-05T02:29:15+02:00",
  "videos": [
   {
    "url": "https://youtube.com/shorts/L-G56hD2aNU",
@@ -490,7 +490,7 @@
   {
    "url": "https://youtube.com/shorts/ZXQBfU-xz4Y",
    "title": "الحلقة ٩ | أحب الأعمال إلى الله أدومها | حوار جد وحفيده",
-   "views": 16,
+   "views": 17,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -517,7 +517,7 @@
   {
    "url": "https://youtube.com/shorts/Urqd_j5FO7U",
    "title": "عد رمضان | باقٍ نحو ٦٧ يومًا — «إِذَا دَخَلَ شَهْرُ رَمَضَانَ» | صحيح البخاري ١٨٩٩",
-   "views": 942,
+   "views": 943,
    "likes": null,
    "comments": 1,
    "status": "published",
@@ -526,7 +526,7 @@
   {
    "url": "https://youtube.com/shorts/eQlgJ_4mWe8",
    "title": "الحلقة ١١ | اتقوا النار ولو بشق تمرة | حوار أب وابنه #Shorts",
-   "views": 1062,
+   "views": 1063,
    "likes": null,
    "comments": 1,
    "status": "published",
@@ -535,7 +535,7 @@
   {
    "url": "https://youtube.com/shorts/swqSdtWDR1M",
    "title": "عد رمضان | باقٍ نحو ٦٦ يومًا — «مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا» | صحيح البخاري ٣٨",
-   "views": 962,
+   "views": 965,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -586,6 +586,11 @@
    "date": "2026-12-04",
    "platform": "YouTube",
    "views": 14429
+  },
+  {
+   "date": "2026-12-05",
+   "platform": "YouTube",
+   "views": 14435
   }
  ]
 }
