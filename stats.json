@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T14:29:58+02:00",
+ "updated": "2026-12-05T18:30:25+02:00",
  "videos": [
   {
    "url": "https://youtube.com/shorts/L-G56hD2aNU",
@@ -220,7 +220,7 @@
   {
    "url": "https://youtube.com/shorts/qcbOJ3bxifA",
    "title": "GTA 6 fake game satirical review",
-   "views": 2,
+   "views": 3,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -517,7 +517,7 @@
   {
    "url": "https://youtube.com/shorts/Urqd_j5FO7U",
    "title": "عد رمضان | باقٍ نحو ٦٧ يومًا — «إِذَا دَخَلَ شَهْرُ رَمَضَانَ» | صحيح البخاري ١٨٩٩",
-   "views": 979,
+   "views": 1003,
    "likes": null,
    "comments": 1,
    "status": "published",
@@ -535,7 +535,7 @@
   {
    "url": "https://youtube.com/shorts/swqSdtWDR1M",
    "title": "عد رمضان | باقٍ نحو ٦٦ يومًا — «مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا» | صحيح البخاري ٣٨",
-   "views": 974,
+   "views": 979,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -544,7 +544,7 @@
   {
    "url": "https://youtube.com/shorts/RbszaJxTH1s",
    "title": "الحلقة ١٢ | صدقة السر | حوار أب وابنه #Shorts",
-   "views": 6,
+   "views": 8,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -553,7 +553,7 @@
   {
    "url": "https://youtube.com/shorts/MEWquSMBnSI",
    "title": "عد رمضان | باقٍ نحو ٦٥ يومًا — «الثُّلُثُ وَالثُّلُثُ كَثِيرٌ» | صحيح البخاري ٢٧٤٣",
-   "views": 638,
+   "views": 910,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -599,7 +599,7 @@
   {
    "date": "2026-12-05",
    "platform": "YouTube",
-   "views": 15130
+   "views": 15434
   }
  ]
 }
