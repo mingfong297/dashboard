@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T06:29:27+02:00",
+ "updated": "2026-12-05T10:29:39+02:00",
  "videos": [
   {
    "url": "https://youtube.com/shorts/L-G56hD2aNU",
@@ -139,7 +139,7 @@
   {
    "url": "https://youtube.com/shorts/r1sQDLzCG5w",
    "title": "قل خيرًا أو ليصمت | حديث عن حفظ اللسان",
-   "views": 200,
+   "views": 201,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -526,7 +526,7 @@
   {
    "url": "https://youtube.com/shorts/eQlgJ_4mWe8",
    "title": "الحلقة ١١ | اتقوا النار ولو بشق تمرة | حوار أب وابنه #Shorts",
-   "views": 1063,
+   "views": 1064,
    "likes": null,
    "comments": 1,
    "status": "published",
@@ -535,7 +535,7 @@
   {
    "url": "https://youtube.com/shorts/swqSdtWDR1M",
    "title": "عد رمضان | باقٍ نحو ٦٦ يومًا — «مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا» | صحيح البخاري ٣٨",
-   "views": 969,
+   "views": 974,
    "likes": null,
    "comments": 0,
    "status": "published",
@@ -549,6 +549,15 @@
    "comments": 0,
    "status": "published",
    "thumb": "https://i.ytimg.com/vi/RbszaJxTH1s/hqdefault.jpg"
+  },
+  {
+   "url": "https://youtube.com/shorts/MEWquSMBnSI",
+   "title": "عد رمضان | باقٍ نحو ٦٥ يومًا — «الثُّلُثُ وَالثُّلُثُ كَثِيرٌ» | صحيح البخاري ٢٧٤٣",
+   "views": 4,
+   "likes": null,
+   "comments": 0,
+   "status": "published",
+   "thumb": "https://i.ytimg.com/vi/MEWquSMBnSI/hqdefault.jpg"
   }
  ],
  "history": [
@@ -590,7 +599,7 @@
   {
    "date": "2026-12-05",
    "platform": "YouTube",
-   "views": 14439
+   "views": 14450
   }
  ]
 }
