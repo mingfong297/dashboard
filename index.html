@@ -406,7 +406,7 @@ async function boot(){
   ADJ={};NODES.forEach(n=>ADJ[n.id]=[]);
   LINKS.forEach(([a,b,r])=>{if(ADJ[a]&&ADJ[b]){ADJ[a].push({id:b,r});ADJ[b].push({id:a,r})}});
   $('updated').textContent='آخر تحديث: '+new Date(D.updated).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
-  $('footUpdated').textContent='آخر تحديث '+new Date(D.updated).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
+  $('footUpdated').textContent='آخر تحديث '+new Date(D.updated).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})+(D.statsUpdated?' · أرقام المنصات: '+new Date(D.statsUpdated).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'');
   $('kNodes').textContent=NODES.length;$('kLinks').textContent=LINKS.length;
   const act=(D.projects||[]).filter(p=>p.status==='active').length;
   $('kProjects').textContent=act;$('kProjectsHint').textContent=(D.projects||[]).length+' مشروع في العقل';
@@ -432,7 +432,7 @@ async function mergeStats(){try{const c=sbInit();
         published:nv.published||(s.updated||new Date().toISOString()).slice(0,10),url:nv.url||'',thumb:(nv.thumb||(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'')),views:nv.views==null?null:nv.views,likes:nv.likes==null?null:nv.likes,comments:nv.comments==null?null:nv.comments};
       D.videos.push(o);if(id)idx['id:'+id]=o;idx[o.url]=o;idx['t:'+o.title]=o;}});
   if(Array.isArray(s.history)&&s.history.length)D.history=s.history;
-  if(s.updated)D.updated=s.updated;
+  if(s.updated)D.statsUpdated=s.updated;
 }catch(e){}}
 const TABS=[['brain','العقل',()=>NODES.length],['projects','المشاريع',()=>D.projects.length],['videos','الفيديوهات',()=>D.videos.length],['posts','البوستات',()=>(D.posts||[]).length],['library','المكتبة',()=>ITEMS.length],['accounts','الحسابات',()=>ACC&&ACC.accounts?ACC.accounts.length:0],['schedule','جدول النشر',()=>SCHED&&SCHED.items?SCHED.items.length:0],['compare','المقارنات',null],['review','مراجعة اليوم',()=>D.focus?D.focus.length:0]];
 let tab='brain';
