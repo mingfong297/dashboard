@@ -675,7 +675,21 @@ function weekIndexOf(d){const base=dUTC(weekBase()),t=dUTC(d);if(isNaN(t)||isNaN
 function weekStartAt(i){return isoOf(dUTC(weekBase())+i*7*DAY_MS)}
 function fmtDay(s){const t=dUTC(s);if(isNaN(t))return s;const d=new Date(t);return AR_DAYS[d.getUTCDay()]+' '+d.getUTCDate()+' '+AR_MONTHS[d.getUTCMonth()]}
 function fmtRange(a,b){const da=new Date(dUTC(a)),db=new Date(dUTC(b));return da.getUTCDate()+' – '+db.getUTCDate()+' '+AR_MONTHS[db.getUTCMonth()]+' '+db.getUTCFullYear()}
-function statusMeta(st){return ({published:['منشور','#0E9F6E','#E7F7F1'],scheduled:['مجدول','#4338CA','#EEF0FF'],held:['معلّق','#B45309','#FEF3C7']})[st]||[st||'—','#5B6675','#EDF0F4']}
+function statusMeta(st){return ({published:['منشور','#0E9F6E','#E7F7F1'],scheduled:['مجدول','#4338CA','#EEF0FF'],held:['معلّق','#B45309','#FEF3C7'],missing:['لم ينشر','#B91C1C','#FEE2E2']})[st]||[st||'—','#5B6675','#EDF0F4']}
+function schedProject(acc){const a=String(acc||'').trim();if(!a)return null;const ps=D.projects||[];return ps.find(p=>p.name===a||p.name.startsWith(a)||a.startsWith(p.name))||null}
+function deriveStatus(r){
+  if(r.status==='held')return{st:'held',note:''};
+  if(r.status==='published')return{st:'published',note:''};
+  const d=String(r.date||'').slice(0,10),today=isoOf(Date.now());
+  if(!d||d>=today)return{st:'scheduled',note:''};
+  const plat=String(r.platform||''),pr=schedProject(r.account);
+  const cand=(D.videos||[]).filter(v=>String(v.published||'').slice(0,10)===d&&String(v.platform||'')===plat);
+  const hit=pr?cand.filter(v=>v.project===pr.id):cand;
+  if(hit.length){const bv=hit.reduce((a,b)=>((b.views||0)>(a.views||0)?b:a),hit[0]);return{st:'published',note:bv.views!=null?nf(bv.views)+' مشاهدة':''}}
+  const first=(D.videos||[]).map(v=>String(v.platform||'')===plat?String(v.published||'').slice(0,10):'').filter(Boolean).sort()[0];
+  if(plat==='YouTube'){if(first&&d<first)return{st:'scheduled',note:'مفيش سجل قبل '+first};return{st:'missing',note:'مفيش سجل'}}
+  return{st:'scheduled',note:'مفيش سجل'};
+}
 function platMeta(p){const k=String(p||'').toLowerCase();if(k.includes('you'))return ['▶','#DC2626'];if(k.includes('face'))return ['f','#1877F2'];if(k.includes('tik'))return ['♪','#111827'];return ['•','#5B6675']}
 async function loadSchedule(){try{const c=sbInit();
   const [ir,mr]=await Promise.all([c.from('schedule_items').select('day,date,platform,account,time,type,title,status').order('date').order('time'),c.from('meta').select('value').eq('key','schedule_updated').maybeSingle()]);
@@ -701,23 +715,24 @@ function renderSchedule(){
   const plats=[...new Set(inWeek.map(i=>i.platform).filter(Boolean))];
   if(schedPlat!=='all'&&plats.indexOf(schedPlat)<0)schedPlat='all';
   const shown=schedPlat==='all'?inWeek:inWeek.filter(i=>i.platform===schedPlat);
-  const cS=inWeek.filter(i=>i.status==='scheduled').length,cP=inWeek.filter(i=>i.status==='published').length,cH=inWeek.filter(i=>i.status==='held').length;
-  if(rng)rng.textContent=fmtRange(start,end)+' · '+inWeek.length+' منشور';
+  const ds=inWeek.map(i=>deriveStatus(i));
+  const cS=ds.filter(x=>x.st==='scheduled').length,cP=ds.filter(x=>x.st==='published').length,cH=ds.filter(x=>x.st==='held').length,cM=ds.filter(x=>x.st==='missing').length;
+  if(rng)rng.textContent=fmtRange(start,end)+' · '+inWeek.length+' بند';
   if(flt){
     const pc=[['all','كل المنصات',inWeek.length]].concat(plats.map(p=>[p,p,inWeek.filter(i=>i.platform===p).length]));
     flt.innerHTML=pc.map(([k,l,n])=>`<button class="fchip ${schedPlat===k?'on':'off'}" onclick="setSchedPlat('${esc(k)}')">${esc(l)} ${n}</button>`).join('')
-      +`<span class="fchip off" style="cursor:default">مجدول ${cS}</span><span class="fchip off" style="cursor:default">منشور ${cP}</span><span class="fchip off" style="cursor:default">معلّق ${cH}</span>`
+      +`<span class="fchip off" style="cursor:default">مجدول ${cS}</span><span class="fchip off" style="cursor:default">منشور ${cP}</span><span class="fchip off" style="cursor:default">لم ينشر ${cM}</span><span class="fchip off" style="cursor:default">معلّق ${cH}</span>`
       +(ws.length>1?`<button class="fchip on" onclick="schedShiftWeek(-1)" ${ws.indexOf(schedWeek)<=0?'disabled':''}>‹ الأسبوع اللي فات</button><button class="fchip on" onclick="schedShiftWeek(1)" ${ws.indexOf(schedWeek)>=ws.length-1?'disabled':''}>الأسبوع الجاي ›</button>`:'');
   }
   const days=[...new Set(shown.map(i=>i.date))].sort();
   body.innerHTML=days.map(d=>{
     const rows=shown.filter(i=>i.date===d).sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
-    return `<div class="daycard"><div class="dayhead"><span class="dname">${esc(fmtDay(d))}</span><span class="dcount">${rows.length} منشور</span></div>
-      ${rows.map(r=>{const st=statusMeta(r.status),p=platMeta(r.platform);
+    return `<div class="daycard"><div class="dayhead"><span class="dname">${esc(fmtDay(d))}</span><span class="dcount">${rows.length} بند</span></div>
+      ${rows.map(r=>{const dv=deriveStatus(r),st=statusMeta(dv.st),p=platMeta(r.platform);
         return `<div class="srow"><div class="stime">${esc(r.time||'—')}</div>
           <div class="splat"><span style="color:${p[1]};font-weight:900">${p[0]}</span>${esc(r.platform||'')}</div>
           <div class="sacc">${esc(r.account||'')}</div>
-          <div class="stype">${esc(r.type||'')}${r.title?`<small>${esc(String(r.title).slice(0,110))}</small>`:''}</div>
+          <div class="stype">${esc(r.type||'')}${r.title?`<small>${esc(String(r.title).slice(0,110))}</small>`:''}${dv.note?`<small style="opacity:.65"> · ${esc(dv.note)}</small>`:''}</div>
           <div class="stag" style="color:${st[1]};background:${st[2]}">${st[0]}</div></div>`}).join('')}</div>`;
   }).join('')||'<div class="empty">مفيش حاجات في الأسبوع ده</div>';
 }
