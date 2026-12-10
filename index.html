@@ -693,8 +693,8 @@ function deriveStatus(r){
 }
 function platMeta(p){const k=String(p||'').toLowerCase();if(k.includes('you'))return ['▶','#DC2626'];if(k.includes('face'))return ['f','#1877F2'];if(k.includes('tik'))return ['♪','#111827'];return ['•','#5B6675']}
 async function loadSchedule(){try{const c=sbInit();
-  const [ir,mr]=await Promise.all([c.from('schedule_items').select('day,date,platform,account,time,type,title,status').order('date').order('time'),c.from('meta').select('value').eq('key','schedule_updated').maybeSingle()]);
-  if(Array.isArray(ir&&ir.data)){const v=(mr&&mr.data&&mr.data.value)||{};SCHED={items:ir.data,week_start:v.week_start,week_end:v.week_end,updated:v.updated};}
+  const [ir,mr]=await Promise.all([c.from('schedule_items').select('day,date,platform,account,time,type,title,status').order('date').order('time'),c.from('meta').select('key,value').in('key',['schedule_updated','schedule_notes'])]);
+  if(Array.isArray(ir&&ir.data)){const mm={};((mr&&mr.data)||[]).forEach(r=>{mm[r.key]=r.value});const v=mm.schedule_updated||{};SCHED={items:ir.data,week_start:v.week_start,week_end:v.week_end,updated:v.updated,notes:mm.schedule_notes||{}};}
 }catch(e){}}
 function setSchedPlat(p){schedPlat=p;renderSchedule()}
 function schedShiftWeek(dir){const ws=allWeeks();const j=schedWeek+dir;if(ws.indexOf(j)>=0){schedWeek=j;renderSchedule()}}
@@ -729,11 +729,11 @@ function renderSchedule(){
   body.innerHTML=days.map(d=>{
     const rows=shown.filter(i=>i.date===d).sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
     return `<div class="daycard"><div class="dayhead"><span class="dname">${esc(fmtDay(d))}</span><span class="dcount">${rows.length} بند</span></div>
-      ${rows.map(r=>{const dv=deriveStatus(r),st=statusMeta(dv.st),p=platMeta(r.platform);
+      ${rows.map(r=>{const dv=deriveStatus(r),st=statusMeta(dv.st),p=platMeta(r.platform),nt=(SCHED.notes||{})[r.date+'|'+r.time+'|'+r.platform]||'';
         return `<div class="srow"><div class="stime">${esc(r.time||'—')}</div>
           <div class="splat"><span style="color:${p[1]};font-weight:900">${p[0]}</span>${esc(r.platform||'')}</div>
           <div class="sacc">${esc(r.account||'')}</div>
-          <div class="stype">${esc(r.type||'')}${r.title?`<small>${esc(String(r.title).slice(0,110))}</small>`:''}${dv.note?`<small style="opacity:.65"> · ${esc(dv.note)}</small>`:''}</div>
+          <div class="stype">${esc(r.type||'')}${r.title?`<small>${esc(String(r.title).slice(0,110))}</small>`:''}${dv.note?`<small style="opacity:.65"> · ${esc(dv.note)}</small>`:''}${nt?`<small style="opacity:.85;color:#5B6675"> · ${esc(nt)}</small>`:''}</div>
           <div class="stag" style="color:${st[1]};background:${st[2]}">${st[0]}</div></div>`}).join('')}</div>`;
   }).join('')||'<div class="empty">مفيش حاجات في الأسبوع ده</div>';
 }
