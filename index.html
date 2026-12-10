@@ -675,11 +675,12 @@ function weekIndexOf(d){const base=dUTC(weekBase()),t=dUTC(d);if(isNaN(t)||isNaN
 function weekStartAt(i){return isoOf(dUTC(weekBase())+i*7*DAY_MS)}
 function fmtDay(s){const t=dUTC(s);if(isNaN(t))return s;const d=new Date(t);return AR_DAYS[d.getUTCDay()]+' '+d.getUTCDate()+' '+AR_MONTHS[d.getUTCMonth()]}
 function fmtRange(a,b){const da=new Date(dUTC(a)),db=new Date(dUTC(b));return da.getUTCDate()+' – '+db.getUTCDate()+' '+AR_MONTHS[db.getUTCMonth()]+' '+db.getUTCFullYear()}
-function statusMeta(st){return ({published:['منشور','#0E9F6E','#E7F7F1'],scheduled:['مجدول','#4338CA','#EEF0FF'],held:['معلّق','#B45309','#FEF3C7'],missing:['لم ينشر','#B91C1C','#FEE2E2']})[st]||[st||'—','#5B6675','#EDF0F4']}
+function statusMeta(st){return ({published:['منشور','#0E9F6E','#E7F7F1'],scheduled:['مجدول','#4338CA','#EEF0FF'],held:['معلّق','#B45309','#FEF3C7'],missing:['لم ينشر','#B91C1C','#FEE2E2'],cancelled:['ملغي','#6B7280','#F1F2F4']})[st]||[st||'—','#5B6675','#EDF0F4']}
 function schedProject(acc){const a=String(acc||'').trim();if(!a)return null;const ps=D.projects||[];return ps.find(p=>p.name===a||p.name.startsWith(a)||a.startsWith(p.name))||null}
 function deriveStatus(r){
   if(r.status==='held')return{st:'held',note:''};
   if(r.status==='published')return{st:'published',note:''};
+  if(r.status==='cancelled')return{st:'cancelled',note:''};
   const d=String(r.date||'').slice(0,10),today=isoOf(Date.now());
   if(!d||d>=today)return{st:'scheduled',note:''};
   const plat=String(r.platform||''),pr=schedProject(r.account);
@@ -716,12 +717,12 @@ function renderSchedule(){
   if(schedPlat!=='all'&&plats.indexOf(schedPlat)<0)schedPlat='all';
   const shown=schedPlat==='all'?inWeek:inWeek.filter(i=>i.platform===schedPlat);
   const ds=inWeek.map(i=>deriveStatus(i));
-  const cS=ds.filter(x=>x.st==='scheduled').length,cP=ds.filter(x=>x.st==='published').length,cH=ds.filter(x=>x.st==='held').length,cM=ds.filter(x=>x.st==='missing').length;
+  const cS=ds.filter(x=>x.st==='scheduled').length,cP=ds.filter(x=>x.st==='published').length,cH=ds.filter(x=>x.st==='held').length,cM=ds.filter(x=>x.st==='missing').length,cC=ds.filter(x=>x.st==='cancelled').length;
   if(rng)rng.textContent=fmtRange(start,end)+' · '+inWeek.length+' بند';
   if(flt){
     const pc=[['all','كل المنصات',inWeek.length]].concat(plats.map(p=>[p,p,inWeek.filter(i=>i.platform===p).length]));
     flt.innerHTML=pc.map(([k,l,n])=>`<button class="fchip ${schedPlat===k?'on':'off'}" onclick="setSchedPlat('${esc(k)}')">${esc(l)} ${n}</button>`).join('')
-      +`<span class="fchip off" style="cursor:default">مجدول ${cS}</span><span class="fchip off" style="cursor:default">منشور ${cP}</span><span class="fchip off" style="cursor:default">لم ينشر ${cM}</span><span class="fchip off" style="cursor:default">معلّق ${cH}</span>`
+      +`<span class="fchip off" style="cursor:default">مجدول ${cS}</span><span class="fchip off" style="cursor:default">منشور ${cP}</span><span class="fchip off" style="cursor:default">لم ينشر ${cM}</span><span class="fchip off" style="cursor:default">معلّق ${cH}</span><span class="fchip off" style="cursor:default">ملغي ${cC}</span>`
       +(ws.length>1?`<button class="fchip on" onclick="schedShiftWeek(-1)" ${ws.indexOf(schedWeek)<=0?'disabled':''}>‹ الأسبوع اللي فات</button><button class="fchip on" onclick="schedShiftWeek(1)" ${ws.indexOf(schedWeek)>=ws.length-1?'disabled':''}>الأسبوع الجاي ›</button>`:'');
   }
   const days=[...new Set(shown.map(i=>i.date))].sort();
