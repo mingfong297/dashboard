@@ -282,6 +282,16 @@ table.ptable td b{color:var(--text)}
 .mmx-dtext{margin:0;font-size:14px;line-height:1.9;color:var(--text)}
 .mmx-dlinks{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 .mmx-dlinks a{font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;border:1px solid #DDE0FA}
+
+.mmx-outline{display:none;flex-direction:column;gap:8px;padding:12px 14px;max-height:72vh;overflow:auto}
+.mmx-ob{border:1px solid var(--border);border-radius:12px;padding:4px 10px;border-inline-start-width:4px;border-inline-start-style:solid}
+.mmx-obh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px 2px;font:inherit;font-weight:800;cursor:pointer;min-height:42px;text-align:start}
+.mmx-obh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.mmx-obh .cnt{margin-inline-start:auto;color:var(--text-3);font-size:12px;font-weight:600}
+.mmx-obl{list-style:none;margin:0;padding:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+.mmx-obl button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:12.5px;color:var(--text);cursor:pointer;min-height:34px}
+.mmx-obl button.is-sel{border-color:var(--accent);color:var(--accent);font-weight:700}
+@media(max-width:900px){.mmx-canvas{display:none}.mmx-outline{display:flex}}
 @keyframes mmxdraw{to{stroke-dashoffset:0}}
 @keyframes mmxpop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
 @keyframes mmxfade{from{opacity:0}to{opacity:1}}
@@ -335,6 +345,7 @@ table.ptable td b{color:var(--text)}
           <button type="button" onclick="mmFit()" title="ملاءمة">⤢</button>
         </div>
         <div class="mmx-canvas" id="mmCanvas"></div>
+        <div class="mmx-outline" id="mmOutline"></div>
       </div>
       <div class="mmx-side">
         <div class="mmx-note"><b>إزاي تستخدمها:</b> اضغط على أي فرع يفتح ويقفل، وأي نقطة تشرحها في الكارت اللي تحت. اسحب بإصبعك تتحرك في الخريطة، و + و − للتقريب.</div>
@@ -933,6 +944,26 @@ function mmCenter(k){
   const cw=box.clientWidth||900, ch=box.clientHeight||560;
   mmView.k=k; mmView.x=cw/2-mmLast.CX*k; mmView.y=ch/2-mmLast.CY*k; mmApply();
 }
+
+function mmBuildOutline(){
+  const out=document.getElementById('mmOutline'); if(!out)return;
+  out.innerHTML=MM.map.branches.map(function(b){
+    return '<div class="mmx-ob" style="border-inline-start-color:'+b.color+'">'
+      +'<button type="button" class="mmx-obh"><span class="dot" style="background:'+b.color+'"></span><span style="color:'+b.color+'">'+esc(b.label)+'</span><span class="cnt">'+b.children.length+'</span></button>'
+      +'<ul class="mmx-obl">'+b.children.map(function(l){return '<li><button type="button" data-leaf="'+l.id+'">'+esc(l.label)+'</button></li>'}).join('')+'</ul></div>';
+  }).join('');
+  out.querySelectorAll('.mmx-obh').forEach(function(h){
+    h.addEventListener('click',function(){const ul=h.parentNode.querySelector('.mmx-obl');ul.style.display=ul.style.display==='none'?'flex':'none';});
+  });
+  out.querySelectorAll('[data-leaf]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const id=btn.getAttribute('data-leaf');
+      out.querySelectorAll('[data-leaf]').forEach(function(x){x.classList.remove('is-sel')});
+      btn.classList.add('is-sel');
+      MM.map.branches.forEach(function(b){const l=b.children.filter(function(x){return x.id===id})[0];if(l){mmSel=l;mmDetail(l,b);}});
+    });
+  });
+}
 function mmBuild(){
   if(mmBuilt)return; mmBuilt=true;
   MM.map.branches.forEach(b=>mmOpen[b.id]=true);
@@ -944,6 +975,7 @@ function mmBuild(){
     window.addEventListener('pointerup',()=>{drag=null;box.classList.remove('is-drag');});
     box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<2)return;e.preventDefault();mmZoom(e.deltaY<0?1.08:0.93);},{passive:false});
   }
+  mmBuildOutline();
   mmRender(); setTimeout(()=>mmCenter(window.innerWidth<700?0.95:0.8),60);
 }
 
