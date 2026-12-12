@@ -257,46 +257,6 @@ table.ptable td b{color:var(--text)}
 @media(max-width:1180px){.videos{grid-template-columns:repeat(4,1fr)}.brain-grid{grid-template-columns:1fr}.side{position:static;max-height:none}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.videos{grid-template-columns:repeat(3,1fr)}.charts,.review{grid-template-columns:1fr}#graphwrap{height:480px}.wrap{padding:16px 14px 44px}}
 @media(max-width:560px){.videos{grid-template-columns:repeat(2,1fr)}.brand h1{font-size:16px}}
-
-/* ---------- mind map ---------- */
-.mmx-wrap{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
-.mmx-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.mmx-head{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.mmx-head h2{font-size:15px;margin:0;font-weight:800}
-.mmx-head input{padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;min-width:180px;flex:1}
-.mmx-head button{padding:7px 11px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);border-radius:9px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
-.mmx-head button:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.mmx-canvas{position:relative;height:76vh;min-height:460px;overflow:hidden;direction:ltr;background:radial-gradient(circle at 50% 45%,#FBFCFE 0%,#F1F3F8 70%,#EAEEF5 100%);cursor:grab;touch-action:none}
-.mmx-canvas.is-drag{cursor:grabbing}
-.mmx-svg{display:block}
-.mmx-branch{cursor:pointer}
-.mmx-branch:hover rect{stroke-width:2.6}
-.mmx-leaf{cursor:pointer}
-.mmx-leaf:hover text{font-weight:700}
-.mmx-leaf.is-dim{opacity:.18}
-.mmx-side{display:flex;flex-direction:column;gap:12px}
-.mmx-note{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.8;color:var(--text-2)}
-.mmx-detail{background:var(--surface);border:1px solid var(--border);border-inline-start:4px solid var(--border);border-radius:var(--radius);padding:14px 16px;min-height:120px}
-.mmx-dempty{color:var(--text-3);font-size:13.5px}
-.mmx-dtitle{font-weight:800;font-size:16px;margin-bottom:6px}
-.mmx-dtext{margin:0;font-size:14px;line-height:1.9;color:var(--text)}
-.mmx-dlinks{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
-.mmx-dlinks a{font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;border:1px solid #DDE0FA}
-
-.mmx-outline{display:none;flex-direction:column;gap:8px;padding:12px 14px;max-height:72vh;overflow:auto}
-.mmx-ob{border:1px solid var(--border);border-radius:12px;padding:4px 10px;border-inline-start-width:4px;border-inline-start-style:solid}
-.mmx-obh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px 2px;font:inherit;font-weight:800;cursor:pointer;min-height:42px;text-align:start}
-.mmx-obh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
-.mmx-obh .cnt{margin-inline-start:auto;color:var(--text-3);font-size:12px;font-weight:600}
-.mmx-obl{list-style:none;margin:0;padding:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
-.mmx-obl button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:12.5px;color:var(--text);cursor:pointer;min-height:34px}
-.mmx-obl button.is-sel{border-color:var(--accent);color:var(--accent);font-weight:700}
-@media(max-width:900px){.mmx-canvas{display:none}.mmx-outline{display:flex}}
-@keyframes mmxdraw{to{stroke-dashoffset:0}}
-@keyframes mmxpop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
-@keyframes mmxfade{from{opacity:0}to{opacity:1}}
-@media(max-width:900px){.mmx-wrap{grid-template-columns:1fr}.mmx-canvas{height:60vh;min-height:380px}}
-
 </style></head><body>
 <div id="gate">
   <div class="glow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.5 0-6 2.3-6 5.4 0 1.6.7 2.8 1.7 3.7-1 .8-1.7 2-1.7 3.4C6 18.5 8.5 21 12 21s6-2.5 6-5.5c0-1.4-.7-2.6-1.7-3.4 1-.9 1.7-2.1 1.7-3.7C18 5.3 15.5 3 12 3Z" stroke="#4F46E5" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9.4" cy="8.6" r="1.1" fill="#4F46E5"/><circle cx="14.6" cy="8.6" r="1.1" fill="#4F46E5"/><circle cx="9.4" cy="15.4" r="1.1" fill="#0F766E"/><circle cx="14.6" cy="15.4" r="1.1" fill="#0F766E"/><path d="M12 10.6v2.8" stroke="#94A3B8" stroke-width="1.3"/></svg></div>
@@ -331,29 +291,6 @@ table.ptable td b{color:var(--text)}
   </div>
 
   <div class="tabs" id="tabs"></div>
-  <section id="tab-mind" hidden>
-    <div class="sec-head"><h2>الخريطة الذهنية</h2><span class="muted">فيديو عمر ماهر · ١ س ٥٢ د · ١٩ فكرة و٦ مستويات و٦ مراحل</span></div>
-    <div class="mmx-wrap">
-      <div class="mmx-panel">
-        <div class="mmx-head">
-          <h2>خريطة الفيديو</h2>
-          <input id="mmQ" placeholder="دوّر على فكرة أو أداة…" oninput="mmSearch()">
-          <button type="button" onclick="mmToggleAll(true)">افتح الكل</button>
-          <button type="button" onclick="mmToggleAll(false)">اقفل الكل</button>
-          <button type="button" onclick="mmZoom(1.15)" title="تكبير">+</button>
-          <button type="button" onclick="mmZoom(0.87)" title="تصغير">−</button>
-          <button type="button" onclick="mmFit()" title="ملاءمة">⤢</button>
-        </div>
-        <div class="mmx-canvas" id="mmCanvas"></div>
-        <div class="mmx-outline" id="mmOutline"></div>
-      </div>
-      <div class="mmx-side">
-        <div class="mmx-note"><b>إزاي تستخدمها:</b> اضغط على أي فرع يفتح ويقفل، وأي نقطة تشرحها في الكارت اللي تحت. اسحب بإصبعك تتحرك في الخريطة، و + و − للتقريب.</div>
-        <div id="mmDetail" class="mmx-detail"><div class="mmx-dempty">اختار نقطة من الخريطة تشوف تفاصيلها ولينكاتها.</div></div>
-      </div>
-    </div>
-  </section>
-
 
   <section id="tab-brain">
     <div class="brain-grid">
@@ -497,14 +434,13 @@ async function mergeStats(){try{const c=sbInit();
   if(Array.isArray(s.history)&&s.history.length)D.history=s.history;
   if(s.updated)D.statsUpdated=s.updated;
 }catch(e){}}
-const TABS=[['brain','العقل',()=>NODES.length],['mind','الخريطة',null],['projects','المشاريع',()=>D.projects.length],['videos','الفيديوهات',()=>D.videos.length],['posts','البوستات',()=>(D.posts||[]).length],['library','المكتبة',()=>ITEMS.length],['accounts','الحسابات',()=>ACC&&ACC.accounts?ACC.accounts.length:0],['schedule','جدول النشر',()=>SCHED&&SCHED.items?SCHED.items.length:0],['compare','المقارنات',null],['review','مراجعة اليوم',()=>D.focus?D.focus.length:0]];
+const TABS=[['brain','العقل',()=>NODES.length],['projects','المشاريع',()=>D.projects.length],['videos','الفيديوهات',()=>D.videos.length],['posts','البوستات',()=>(D.posts||[]).length],['library','المكتبة',()=>ITEMS.length],['accounts','الحسابات',()=>ACC&&ACC.accounts?ACC.accounts.length:0],['schedule','جدول النشر',()=>SCHED&&SCHED.items?SCHED.items.length:0],['compare','المقارنات',null],['review','مراجعة اليوم',()=>D.focus?D.focus.length:0]];
 let tab='brain';
 function buildTabs(){
   $('tabs').innerHTML=TABS.map(([id,label,c])=>`<button class="${id===tab?'on':''}" data-t="${id}" onclick="go('${id}')">${label}${c?`<span class="cnt">${c()}</span>`:''}</button>`).join('');
 }
 function go(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  ['brain','mind','projects','videos','posts','library','accounts','schedule','compare','review'].forEach(x=>$('tab-'+x).hidden=(x!==t));
-  if(t==='mind')mmBuild();
+  ['brain','projects','videos','posts','library','accounts','schedule','compare','review'].forEach(x=>$('tab-'+x).hidden=(x!==t));
   if(t==='brain')fitGraph();if(t==='compare')renderCharts(true);if(t==='videos')renderVideos();if(t==='library')renderLibrary();if(t==='accounts')renderAccounts();if(t==='schedule')renderSchedule();}
 
 /* ---------- graph ---------- */
@@ -661,7 +597,7 @@ function renderAccounts(){
 
 /* ---------- review ---------- */
 function renderReview(){
-  const F=D.focus||[];
+  const F=(D.focus||[]).slice().sort((a,b)=>(a.p||9)-(b.p||9));
   $('review').innerHTML=F.map(f=>{const n=NBY[f.id];if(!n)return '';const c=TYPES[n.ty]||['','#888'];
     return `<div class="rv" onclick="selectNode('${f.id}')"><div class="pri pri${f.p}">${f.p}</div><div><b>${esc(n.t)}</b><p>${esc(f.why||n.s||'')}</p></div></div>`}).join('')||'<div class="empty">مفيش حاجات مرصودة</div>';
 }
@@ -842,141 +778,4 @@ function openItem(it){
 }
 function closeModal(){$('modal').classList.remove('on')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-</script>
-<script>
-/* ===== mind map tab ===== */
-const MM = {"map": {"root": {"label": "شركة بشخص واحد", "sub": "عمر ماهر · ١ س ٥٢ د"}, "branches": [{"id": "why", "label": "ليه دلوقتي؟", "color": "#4F46E5", "soft": "#EEF0FF", "children": [{"id": "why-long", "label": "مهام طويلة", "detail": "الموديلات بقت تنفذ مهمة كاملة من أولها لآخرها (long-horizon tasks) بدقة أعلى، مش مجرد شات بيرد عليك."}, {"id": "why-cost", "label": "التكلفة نزلت", "detail": "اللي كان بـ١٠٠–٣٠٠ دولار في الشهر بقى بـ٢٠ دولار على ChatGPT أو Claude. وهو نفسه قال إن الـ٢٠ دولار مش سقف: أول ما تتوسع هتدفع أكتر."}, {"id": "why-sys", "label": "تكامل الأنظمة", "detail": "Connectors + Computer use: إيميل، CRM، HR، وأي برنامج على جهازك. الـagent بينفذ جوه السيستم، مش بيتكلم عنه."}, {"id": "why-agent", "label": "مش شات بوت", "detail": "الـagent أربع حاجات: موديل + تولز + ذاكرة + سكيلز. لو واحدة ناقصة، رجع شات بوت تاني."}]}, {"id": "ideas", "label": "١٩ فكرة في ٥ مجموعات", "color": "#C2740B", "soft": "#FDF3E3", "children": [{"id": "idea-know", "label": "Know — اعرف", "detail": "تبيع اللي انت فاهم فيه: كورسات ومحتوى تعليمي في مجالك، أو AI consultant يدرّب الشركات على الـAI جوه مجالك بالذات (سيلز، ماركتنج، عمليات، بنوك). التاني أقوى لأنه نادر."}, {"id": "idea-make", "label": "Make — اصنع", "detail": "محتوى وإعلانات: ماركتنج إيجنسي لوحدك، فيديو برودكشن متخصص، فيديوهات وحدات عقارية، إدارة تواجد مدير مشغول، تقطيع المحتوى الطويل لريلز، وديجيتال استوديو يطلع كورسات وباكدجات للإنفلونسرز."}, {"id": "idea-run", "label": "Run — شغّل", "detail": "خدمات بتعملها بنفسك أسرع وأرخص: ريكروتمنت وسكرينينج، محاسبة لعشرين شركة بدل واحدة، أونبوردينج موظفين، رد على العملاء وحجز مواعيد، دروبشيبينج، وتحليل مطالبات تأمين."}, {"id": "idea-ship", "label": "Ship — اشحن", "detail": "منتج ملموس على ترند + شريك طباعة/تصنيع: كتب ولعب أطفال ومجّات وتيشيرتات، ومحتوى تعليمي وتلوين للأطفال. ميزتك التخصيص السريع اللي الشركات الكبيرة بطيئة فيه."}, {"id": "idea-saas", "label": "Micro SaaS", "detail": "برنامج صغير لنيتش واحد: مراجعة مناقصات/RFP، تحليل مطالبات تأمين كتول، وليد جنريشن. هو نفسه بينصح تبدأها كخدمة الأول وبعدين تتحول لتول."}]}, {"id": "levels", "label": "٦ مستويات لبناء agent", "color": "#7C3AED", "soft": "#F1EAFF", "children": [{"id": "lv1", "label": "Workspace", "detail": "ChatGPT أو Claude على الكمبيوتر + Skills + Plugins + Connectors + Scheduled task. بـ٢٠ دولار في الشهر، ومحتاج جهازك مفتوح.", "links": [{"label": "chatgpt.com", "href": "https://chatgpt.com/"}, {"label": "claude.ai", "href": "https://claude.ai/"}, {"label": "skills.sh", "href": "https://skills.sh/"}]}, {"id": "lv2", "label": "مساعد شخصي", "detail": "ChatGPT Dots أو Claude Duet أو Muse من ميتا: يصحى الصبح يقولك وراك إيه، وتتحكم في الكمبيوتر من الموبايل. Dots لسه مش متاح في مصر رسميًا حسب كلامه.", "links": [{"label": "chatgpt.com/dots", "href": "https://chatgpt.com/dots/"}]}, {"id": "lv3", "label": "agent لكل دور", "detail": "زي Grok bots: agent مستقل لكل وظيفة، مستضاف على الكلاود، بيتكلموا مع بعض، وفيه مدير عليهم. لسه مش ناضج قوي في رأيه.", "links": [{"label": "grok.com", "href": "https://grok.com/"}]}, {"id": "lv4", "label": "أتمتة ثابتة", "detail": "Make أو Zapier أو n8n: لما العملية مالهاش تغييرات، الخطوات قدامك، وتوفر توكنز. الفرق إنك انت اللي بتحط القواعد مش الموديل.", "links": [{"label": "make.com", "href": "https://www.make.com/en"}, {"label": "zapier.com", "href": "https://zapier.com/"}, {"label": "n8n.io", "href": "https://n8n.io/"}]}, {"id": "lv5", "label": "محلي", "detail": "Hermes أو OpenClaw: كنترول أعلى، داتا برايفسي، وتختار الموديل بنفسك. ينفع على جهازك أو على سيرفر بفلوس.", "links": [{"label": "openclaw.ai", "href": "https://openclaw.ai/"}, {"label": "Hermes — Nous Research", "href": "https://hermes-agent.nousresearch.com/"}]}, {"id": "lv6", "label": "فريموركس", "detail": "OpenAI Agents SDK وGoogle ADK: لما تحتاج تبني سيستم كامل بكود.", "links": [{"label": "OpenAI Agents SDK", "href": "https://platform.openai.com/docs/guides/agents-sdk"}, {"label": "Google ADK", "href": "https://google.github.io/adk-docs/"}]}]}, {"id": "stages", "label": "٦ مراحل أي بيزنس", "color": "#0F766E", "soft": "#E6F4F2", "children": [{"id": "st-disc", "label": "اكتشاف", "detail": "ابدأ من مشكلة انت لامسها في شغلك أو حياتك. لو مفيش: Google Trends بالبلد والتوبيك، Fiverr وUpwork تشوف الناس بتدفع في إيه، وagent يقرأ ريفيوز Google Maps وجروبات فيسبوك وريديت ويطلع الشكاوى المتكررة. بتلعب على وقت أقل، تكلفة أقل، أو حاجة أسهل.", "links": [{"label": "Google Trends", "href": "https://trends.google.com/trends/"}, {"label": "Fiverr", "href": "https://www.fiverr.com/"}, {"label": "Upwork", "href": "https://www.upwork.com/"}, {"label": "Reddit", "href": "https://www.reddit.com/"}]}, {"id": "st-val", "label": "تأكيد", "detail": "كلّم ناس قبل ما تبني. استبيان ٥–٦ أسئلة، فيه سؤال سعر برينجات وخانة مفتوحة، والـAI يحلل الإجابات مع الديموغرافيكس ويطلع الأنماط. والأهم: بِع قبل ما تبني — لاندنج ولينك دفع أو مقدم."}, {"id": "st-exec", "label": "تنفيذ", "detail": "أصغر نسخة تثبت الفكرة: «عجلة مش عربية». من عشر حاجات ركز على أهم اتنين. ابنِها بمستوى واحد من الستة. دورك انت: الاتجاه والتصحيح وتحسين الأداء. ابدأ خدمة انت اللي بتعملها، وبعدين حوّلها منتج."}, {"id": "st-dist", "label": "توزيع", "detail": "محتوى مجاني مفيد. فيديو بالموبايل — الناس بتدور على القيمة مش على الشكل. طويل يتقطع قصير. فيديو بالـAI وتركب عليه صوتك. مقالات. وراقب مين بيتفاعل وكرر اللي بيشتغل."}, {"id": "st-sales", "label": "بيع", "detail": "حدد الـICP: مين أهم عميل، وساكن فين، وبيتجمع فين. اقرأ كومنتات عملاء المنافسين اللي مش مبسوطين. Apollo وZoomInfo للكونتاكتس، Lemlist للإيميل كامبينز والمتابعة. إشارات B2B: توظيف، فرع جديد، تمويل. وابعد عن السبام.", "links": [{"label": "apollo.io", "href": "https://www.apollo.io/"}, {"label": "ZoomInfo", "href": "https://www.zoominfo.com/"}, {"label": "lemlist", "href": "https://lemlist.com/"}]}, {"id": "st-sup", "label": "دعم", "detail": "أونبوردينج يعلّم العميل يستخدم الخدمة، agent يجاوب من مصادر انت بتديله بيها، تشيك-إن دوري ومناسبات، وأبسيل وكروس-سيل مبني على اللي اشتروه فعلًا."}]}, {"id": "tools", "label": "أدوات ولينكات", "color": "#1D4ED8", "soft": "#E8EEFE", "children": [{"id": "t-model", "label": "الموديلات", "detail": "ChatGPT وClaude بـ٢٠ دولار في الشهر (سعر الفيديو، راجعه قبل ما تشترك).", "links": [{"label": "chatgpt.com", "href": "https://chatgpt.com/"}, {"label": "claude.ai", "href": "https://claude.ai/"}]}, {"id": "t-skills", "label": "السكيلز", "detail": "سكيلز جاهزة تاخدها وتعدلها. راجع أي سكيل من النت قبل تشغيله: ممكن ينادي تول مش آمن.", "links": [{"label": "skills.sh", "href": "https://skills.sh/"}]}, {"id": "t-auto", "label": "الأتمتة", "detail": "Make وZapier وn8n للخطوات الثابتة، وأرخص في التوكنز.", "links": [{"label": "make.com", "href": "https://www.make.com/en"}, {"label": "zapier.com", "href": "https://zapier.com/"}, {"label": "n8n.io", "href": "https://n8n.io/"}]}, {"id": "t-local", "label": "على جهازك", "detail": "OpenClaw وHermes: مفتوحين، وبيشتغلوا على جهازك بكنترول كامل.", "links": [{"label": "openclaw.ai", "href": "https://openclaw.ai/"}, {"label": "Hermes", "href": "https://hermes-agent.nousresearch.com/"}]}, {"id": "t-video", "label": "فيديو بالـAI", "detail": "Higgsfield وغيره لتوليد فيديو، والـAI بياخد ستايل فيديو عاجبك ويقلده.", "links": [{"label": "higgsfield.ai", "href": "https://higgsfield.ai/"}]}, {"id": "t-sell", "label": "بيع وتوزيع", "detail": "Etsy للمنتجات الملموسة، وApollo وZoomInfo وLemlist للتواصل.", "links": [{"label": "Etsy", "href": "https://www.etsy.com/"}, {"label": "apollo.io", "href": "https://www.apollo.io/"}, {"label": "lemlist", "href": "https://lemlist.com/"}]}]}, {"id": "limits", "label": "اللي مبالغ فيه", "color": "#BE185D", "soft": "#FCE9F1", "children": [{"id": "lim-team", "label": "مش فريق كامل", "detail": "«الـagent بيعمل شغل فريق كامل» صح في الشغل المكتبي المتكرر بس، مش في البيع ولا الحكم ولا أي حاجة محتاجة بني آدم."}, {"id": "lim-money", "label": "أرقام بلا دليل", "detail": "كل أرقام الدخل في الفيديو حكايات من غير اسم ولا رقم ولا إثبات."}, {"id": "lim-14", "label": "١٤ يوم للتجربة", "detail": "«١٤ يوم وتطلع» كويسة كتجربة، وخطر لأي حاجة فيها بيانات عملاء أو فلوس."}, {"id": "lim-spam", "label": "سبام وسكرابينج", "detail": "سحب إيميلات وموبايلات وإرسال جماعي = حرق للدومين وسبام. وحسابك على فيسبوك داخل جروبات أوتوماتيك = مخالف للشروط، وحسابك واخد checkpoints قبل كده."}, {"id": "lim-data", "label": "بيانات عملاء", "detail": "منتج فيه بيانات عملاء من غير مبرمج = خطر، وهو حذر منه بنفسه في آخر الفيديو."}, {"id": "lim-local", "label": "موديل مفتوح", "detail": "موديل على جهاز فيه شغل الشركة من غير ما تقفل الوصول = تسريب مستني يحصل."}]}, {"id": "plan", "label": "خطة ١٤ يوم", "color": "#0E9F6E", "soft": "#E7F7F1", "children": [{"id": "pl1", "label": "اختار الفكرة", "detail": "اختار فكرة من اللي انت عارفه فعلًا: Time Guard، القنوات، أو الأفلييت. واكتب ٣ مشاكل شفتها بنفسك."}, {"id": "pl2", "label": "اسأل ٥–٨ ناس", "detail": "٥–٨ مكالمات أو استبيان فيه سؤال سعر. الهدف: تعرف الناس هتدفع ولا لأ، وقد إيه."}, {"id": "pl3", "label": "أصغر نسخة", "detail": "فيديو ١٠ ثواني لوحدة، أو لاندنج بسيطة بلينك دفع. حاجة واحدة بس تثبت إن في طلب."}, {"id": "pl4", "label": "أول عميل دافع", "detail": "أول عميل دافع أو إشارة سعر واضحة. بعدها وسّع، وبعدها فكّر في التول."}, {"id": "pl5", "label": "السيرفر", "detail": "مستوى ١ على سيرفر أوراكل المجاني يشتغل ٢٤/٧ بدل ما جهازك يفضل مفتوح."}, {"id": "pl6", "label": "انت مطلوب في إيه", "detail": "اختيار الفكرة، أي دفع أو اشتراك، الكلام باسمك، وقرار الشريك أو المبرمج. الباقي أقدر أعمله."}]}]}, "tools": [{"name": "ChatGPT", "use": "الموديل والـworkspace", "note": "٢٠ دولار/شهر (سعر الفيديو)", "href": "https://chatgpt.com/"}, {"name": "Claude", "use": "الموديل والـworkspace", "note": "٢٠ دولار/شهر (سعر الفيديو)", "href": "https://claude.ai/"}, {"name": "ChatGPT Dots", "use": "مساعد استباقي على الموبايل", "note": "مش متاح في مصر حسب كلامه", "href": "https://chatgpt.com/dots/"}, {"name": "skills.sh", "use": "مكتبة سكيلز جاهزة", "note": "مجاني", "href": "https://skills.sh/"}, {"name": "Make", "use": "أتمتة بخطوات ثابتة", "note": "فيها باقة مجانية", "href": "https://www.make.com/en"}, {"name": "Zapier", "use": "أتمتة بخطوات ثابتة", "note": "فيها باقة مجانية", "href": "https://zapier.com/"}, {"name": "n8n", "use": "أتمتة مفتوحة المصدر", "note": "مجاني لو شغلته على جهازك", "href": "https://n8n.io/"}, {"name": "OpenClaw", "use": "agent محلي على جهازك", "note": "مفتوح المصدر", "href": "https://openclaw.ai/"}, {"name": "Hermes (Nous)", "use": "agent محلي بكنترول أعلى", "note": "مفتوح المصدر", "href": "https://hermes-agent.nousresearch.com/"}, {"name": "OpenAI Agents SDK", "use": "بناء سيستم بكود", "note": "للمبرمجين", "href": "https://platform.openai.com/docs/guides/agents-sdk"}, {"name": "Google ADK", "use": "بناء سيستم بكود", "note": "للمبرمجين", "href": "https://google.github.io/adk-docs/"}, {"name": "Google Trends", "use": "تلاقي الترند والطلب", "note": "مجاني", "href": "https://trends.google.com/trends/"}, {"name": "Fiverr", "use": "تشوف الناس بتدفع في إيه", "note": "مجاني للتصفح", "href": "https://www.fiverr.com/"}, {"name": "Upwork", "use": "نفس الفكرة للشركات", "note": "مجاني للتصفح", "href": "https://www.upwork.com/"}, {"name": "Reddit", "use": "شكاوى الناس الحقيقية", "note": "مجاني", "href": "https://www.reddit.com/"}, {"name": "Apollo", "use": "كونتاكتس وإيميلات", "note": "اشتراك", "href": "https://www.apollo.io/"}, {"name": "ZoomInfo", "use": "بيانات شركات وأشخاص", "note": "اشتراك", "href": "https://www.zoominfo.com/"}, {"name": "Lemlist", "use": "إيميل كامبينز ومتابعة", "note": "اشتراك", "href": "https://lemlist.com/"}, {"name": "Etsy", "use": "بيع منتجات ملموسة", "note": "عمولة على البيع", "href": "https://www.etsy.com/"}, {"name": "Higgsfield", "use": "فيديو بالـAI", "note": "الأسعار على موقعها", "href": "https://higgsfield.ai/"}]};
-let mmBuilt=false, mmOpen={}, mmSel=null, mmQ='', mmView={x:0,y:0,k:1}, mmLast=null;
-const MM_NS='http://www.w3.org/2000/svg';
-function mmEl(tag,attrs,parent){const n=document.createElementNS(MM_NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
-function mmLayout(){
-  const br=MM.map.branches, half=Math.ceil(br.length/2);
-  const sides=[br.slice(0,half),br.slice(half)];
-  const PAD=96, CX=1500/2, BDX=300, LDX=470;
-  let maxSlots=1;
-  sides.forEach(side=>{const t=side.reduce((a,b)=>a+(mmOpen[b.id]?b.children.length:1),0)+0.7*Math.max(side.length-1,0);maxSlots=Math.max(maxSlots,t);});
-  const H=Math.max(780,maxSlots*58+2*PAD), CY=H/2, out=[];
-  sides.forEach((side,si)=>{
-    const dir=si===0?1:-1;
-    const total=side.reduce((a,b)=>a+(mmOpen[b.id]?b.children.length:1),0)+0.7*Math.max(side.length-1,0);
-    const slot=(H-2*PAD)/Math.max(total,1);
-    let cur=PAD+slot/2;
-    side.forEach((b,bi)=>{
-      const bx=CX+dir*BDX, leaves=[];
-      if(mmOpen[b.id]){b.children.forEach(l=>{leaves.push({leaf:l,x:CX+dir*LDX,y:cur});cur+=slot;});}
-      else{cur+=slot;}
-      const by=leaves.length?(leaves[0].y+leaves[leaves.length-1].y)/2:cur-slot/2;
-      out.push({branch:b,bx,by,dir,leaves});
-      if(bi<side.length-1)cur+=0.7*slot;
-    });
-  });
-  return {nodes:out,W:1500,H,CX,CY};
-}
-function mmMatch(l){const q=mmQ.trim();if(!q)return true;return (l.label+' '+l.detail).toLowerCase().includes(q.toLowerCase());}
-function mmRender(){
-  const box=document.getElementById('mmCanvas'); if(!box)return;
-  const L=mmLayout(); mmLast=L;
-  box.innerHTML='';
-  const svg=mmEl('svg',{id:'mmSvg',width:L.W,height:L.H,viewBox:'0 0 '+L.W+' '+L.H,class:'mmx-svg'},box);
-  const defs=mmEl('defs',{},svg);
-  defs.innerHTML='<filter id="mmxShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/></filter>';
-  const g=mmEl('g',{id:'mmG'},svg);
-  L.nodes.forEach(p=>{
-    const path=mmEl('path',{d:'M '+L.CX+' '+L.CY+' C '+(L.CX+p.dir*130)+' '+L.CY+', '+(p.bx-p.dir*130)+' '+p.by+', '+p.bx+' '+p.by,fill:'none',stroke:p.branch.color,'stroke-opacity':.4,'stroke-width':2.2,class:'mmx-edge'},g);
-    const len=path.getTotalLength?path.getTotalLength():300;
-    path.style.strokeDasharray=len; path.style.strokeDashoffset=len;
-    path.style.animation='mmxdraw .9s ease forwards';
-  });
-  L.nodes.forEach(p=>p.leaves.forEach(l=>{
-    const isSel=mmSel&&mmSel.id===l.leaf.id;
-    const path=mmEl('path',{d:'M '+p.bx+' '+p.by+' C '+(p.bx+p.dir*100)+' '+p.by+', '+(l.x-p.dir*100)+' '+l.y+', '+l.x+' '+l.y,fill:'none',stroke:p.branch.color,'stroke-opacity':isSel?.95:.3,'stroke-width':isSel?2.6:1.5,class:'mmx-edge'},g);
-    const len=path.getTotalLength?path.getTotalLength():200;
-    path.style.strokeDasharray=len; path.style.strokeDashoffset=len; path.style.animation='mmxdraw .9s ease forwards';
-  }));
-  L.nodes.forEach((p,i)=>{
-    const label=p.branch.label, w=Math.min(label.length*8.6+38,320);
-    const grp=mmEl('g',{class:'mmx-branch',tabindex:0},g);
-    grp.style.animation='mmxpop .5s ease both'; grp.style.animationDelay=(i*60)+'ms';
-    mmEl('rect',{x:p.bx-w/2,y:p.by-21,width:w,height:42,rx:21,fill:p.branch.soft,stroke:p.branch.color,'stroke-width':1.6,filter:'url(#mmxShadow)'},grp);
-    const t=mmEl('text',{x:p.bx,y:p.by+5,'text-anchor':'middle',direction:'ltr','font-size':13.5,'font-weight':700,fill:p.branch.color},grp);
-    t.textContent=label+(mmOpen[p.branch.id]?'':' · '+p.branch.children.length);
-    grp.addEventListener('click',()=>{mmOpen[p.branch.id]=!mmOpen[p.branch.id];mmRender();});
-  });
-  L.nodes.forEach(p=>p.leaves.forEach(l=>{
-    const isSel=mmSel&&mmSel.id===l.leaf.id, on=mmMatch(l.leaf);
-    const grp=mmEl('g',{class:'mmx-leaf'+(on?'':' is-dim'),tabindex:0},g);
-    grp.style.animation='mmxfade .5s ease both';
-    const tx=l.x-p.dir*13, anchor=p.dir===1?'end':'start';
-    mmEl('circle',{cx:l.x,cy:l.y,r:isSel?6:3.8,fill:isSel?p.branch.color:'#fff',stroke:p.branch.color,'stroke-width':1.7},grp);
-    const t=mmEl('text',{x:tx,y:l.y+4.5,'text-anchor':anchor,direction:'ltr','font-size':13,'font-weight':isSel?700:500,fill:isSel?p.branch.color:'#26313F','paint-order':'stroke',stroke:'#F4F6FA','stroke-width':3.4,'stroke-linejoin':'round'},grp);
-    t.textContent=l.leaf.label;
-    grp.addEventListener('click',()=>{mmSel=l.leaf;mmRender();mmDetail(l.leaf,p.branch);});
-  }));
-  const root=mmEl('g',{},g);
-  mmEl('rect',{x:L.CX-118,y:L.CY-36,width:236,height:72,rx:18,fill:'#0F172A',filter:'url(#mmxShadow)'},root);
-  const r1=mmEl('text',{x:L.CX,y:L.CY-4,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#fff'},root);r1.textContent=MM.map.root.label;
-  const r2=mmEl('text',{x:L.CX,y:L.CY+18,'text-anchor':'middle','font-size':11.5,fill:'#B9C2CF'},root);r2.textContent=MM.map.root.sub;
-  mmApply();
-}
-function mmApply(){const g=document.getElementById('mmG');if(g)g.setAttribute('transform','translate('+mmView.x+','+mmView.y+') scale('+mmView.k+')');}
-function mmFit(){
-  const box=document.getElementById('mmCanvas'); if(!box||!mmLast)return;
-  const cw=box.clientWidth||900, ch=box.clientHeight||560;
-  const k=Math.min(cw/mmLast.W,ch/mmLast.H);
-  mmView.k=Math.max(0.34,Math.min(k,1));
-  mmView.x=(cw-mmLast.W*mmView.k)/2;
-  mmView.y=(ch-mmLast.H*mmView.k)/2;
-  mmApply();
-}
-function mmZoom(f){const box=document.getElementById('mmCanvas');if(!box)return;const cw=box.clientWidth/2,ch=box.clientHeight/2;
-  mmView.x=cw-(cw-mmView.x)*f;mmView.y=ch-(ch-mmView.y)*f;mmView.k=Math.max(0.3,Math.min(2.2,mmView.k*f));mmApply();}
-function mmDetail(leaf,color){
-  const p=document.getElementById('mmDetail'); if(!p)return;
-  p.style.borderInlineStartColor=color;
-  p.innerHTML='<div class="mmx-dtitle" style="color:'+color+'">'+esc(leaf.label)+'</div><p class="mmx-dtext">'+esc(leaf.detail)+'</p>'+
-    (leaf.links&&leaf.links.length?'<div class="mmx-dlinks">'+leaf.links.map(l=>'<a href="'+esc(l.href)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>').join('')+'</div>':'');
-}
-function mmToggleAll(v){MM.map.branches.forEach(b=>mmOpen[b.id]=v);mmRender();}
-function mmSearch(){const q=document.getElementById('mmQ');mmQ=q?q.value:'';mmRender();}
-
-function mmCenter(k){
-  const box=document.getElementById('mmCanvas'); if(!box||!mmLast)return;
-  const cw=box.clientWidth||900, ch=box.clientHeight||560;
-  mmView.k=k; mmView.x=cw/2-mmLast.CX*k; mmView.y=ch/2-mmLast.CY*k; mmApply();
-}
-
-function mmBuildOutline(){
-  const out=document.getElementById('mmOutline'); if(!out)return;
-  out.innerHTML=MM.map.branches.map(function(b){
-    return '<div class="mmx-ob" style="border-inline-start-color:'+b.color+'">'
-      +'<button type="button" class="mmx-obh"><span class="dot" style="background:'+b.color+'"></span><span style="color:'+b.color+'">'+esc(b.label)+'</span><span class="cnt">'+b.children.length+'</span></button>'
-      +'<ul class="mmx-obl">'+b.children.map(function(l){return '<li><button type="button" data-leaf="'+l.id+'">'+esc(l.label)+'</button></li>'}).join('')+'</ul></div>';
-  }).join('');
-  out.querySelectorAll('.mmx-obh').forEach(function(h){
-    h.addEventListener('click',function(){const ul=h.parentNode.querySelector('.mmx-obl');ul.style.display=ul.style.display==='none'?'flex':'none';});
-  });
-  out.querySelectorAll('[data-leaf]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      const id=btn.getAttribute('data-leaf');
-      out.querySelectorAll('[data-leaf]').forEach(function(x){x.classList.remove('is-sel')});
-      btn.classList.add('is-sel');
-      MM.map.branches.forEach(function(b){const l=b.children.filter(function(x){return x.id===id})[0];if(l){mmSel=l;mmDetail(l,b);}});
-    });
-  });
-}
-function mmBuild(){
-  if(mmBuilt)return; mmBuilt=true;
-  MM.map.branches.forEach(b=>mmOpen[b.id]=true);
-  const box=document.getElementById('mmCanvas');
-  if(box){
-    let drag=null;
-    box.addEventListener('pointerdown',e=>{if(e.target.closest('.mmx-leaf,.mmx-branch'))return;drag={x:e.clientX,y:e.clientY,vx:mmView.x,vy:mmView.y};box.classList.add('is-drag');});
-    window.addEventListener('pointermove',e=>{if(!drag)return;mmView.x=drag.vx+(e.clientX-drag.x);mmView.y=drag.vy+(e.clientY-drag.y);mmApply();});
-    window.addEventListener('pointerup',()=>{drag=null;box.classList.remove('is-drag');});
-    box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<2)return;e.preventDefault();mmZoom(e.deltaY<0?1.08:0.93);},{passive:false});
-  }
-  mmBuildOutline();
-  mmRender(); setTimeout(()=>mmCenter(window.innerWidth<700?0.95:0.8),60);
-}
-
 </script></body></html>
