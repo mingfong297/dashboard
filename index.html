@@ -683,6 +683,7 @@ function deriveStatus(r){
   if(r.status==='held')return{st:'held',note:''};
   if(r.status==='published')return{st:'published',note:''};
   if(r.status==='cancelled')return{st:'cancelled',note:''};
+  if(r.status==='missing')return{st:'missing',note:''};
   const d=String(r.date||'').slice(0,10),today=isoOf(Date.now());
   if(!d||d>=today)return{st:'scheduled',note:''};
   const plat=String(r.platform||''),pr=schedProject(r.account);
