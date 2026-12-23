@@ -670,7 +670,7 @@ function renderLibrary(){
 }
 
 /* ================= publishing schedule ================= */
-let SCHED=null,schedWeek=0,schedPlat='all';
+let SCHED=null,schedWeek=null,schedPlat='all';
 const AR_DAYS=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
 const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DAY_MS=86400000;
@@ -719,7 +719,7 @@ function renderSchedule(){
   }
   const items=SCHED.items.slice();
   const ws=allWeeks();
-  if(ws.indexOf(schedWeek)<0)schedWeek=0;
+  if(schedWeek===null||ws.indexOf(schedWeek)<0){const cur=weekIndexOf(new Date().toISOString().slice(0,10));schedWeek=ws.indexOf(cur)>=0?cur:(ws.length?ws[ws.length-1]:0);}
   const start=weekStartAt(schedWeek),end=(schedWeek===0&&SCHED.week_end)?SCHED.week_end:isoOf(dUTC(start)+6*DAY_MS);
   const inWeek=items.filter(i=>i.date>=start&&i.date<=end);
   const plats=[...new Set(inWeek.map(i=>i.platform).filter(Boolean))];
