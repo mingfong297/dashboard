@@ -721,7 +721,7 @@ body.v45 .kpi .live{display:inline-block;font-size:9px;font-weight:900;padding:1
 
   <div class="kpis">
     <div class="kpi"><div class="label">مشاريع نشطة</div><div class="value" id="kProjects">—</div><div class="hint" id="kProjectsHint">—</div></div>
-    <div class="kpi k2"><div class="label">فيديوهات منشورة</div><div class="value" id="kPub">—</div><div class="hint" id="kPubHint">—</div></div>
+    <div class="kpi k2"><div class="label">فيديوهات منشورة (كل المنصات)</div><div class="value" id="kPub">—</div><div class="hint" id="kPubHint">—</div></div>
     <div class="kpi k3"><div class="label">مشاهدات القناة على يوتيوب</div><div class="value" id="kYtPub">—</div><div class="hint" id="kYtPubHint">من صفحة القناة</div><div class="hint" id="kYtAll">—</div></div>
     <div class="kpi k4"><div class="label">أفكار وقرارات</div><div class="value" id="kIdeas">—</div><div class="hint">محفوظة في العقل</div></div>
   </div>
@@ -852,7 +852,7 @@ async function boot(){
   const act=(D.projects||[]).filter(p=>p.status==='active').length;
   $('kProjects').textContent=act;$('kProjectsHint').textContent=(D.projects||[]).length+' مشروع في العقل';
   const pub=(D.videos||[]).filter(v=>v.status==='published');
-  $('kPub').textContent=pub.length;$('kPubHint').textContent=(D.videos||[]).length+' فيديو إجمالًا';
+  $('kPub').textContent=pub.length;$('kPubHint').textContent=(D.videos||[]).length+' صف في الجدول · قناتا يوتيوب + فيسبوك وتيك توك';
   const yt=(D.videos||[]).filter(v=>v.platform==='YouTube').reduce((s,v)=>s+(v.views||0),0);
   $('kYtAll').textContent='كل ما نُشر مع الخاص والمحذوف: '+(yt>=1000?(yt/1000).toFixed(1)+'k':yt);
   const cp=D.channelPublic;
@@ -1529,7 +1529,7 @@ function kpiDecor(){
     const cp=D.channelPublic;
     if(cp&&cp.views!=null){
       const cd=String(cp.captured_at||'').slice(0,10);
-      yAllEl.textContent='صفحة القناة بتعدّ الظاهرة بس — '+nf2(cp.views)+(cd?' يوم '+arDay(cd):'');
+      yAllEl.textContent='صفحة القناة بتعدّ الظاهرة بس — '+nf2(cp.views)+(cd?' يوم '+arDay(cd):'')+(cp.videos!=null?' · '+arNum(cp.videos)+' فيديو ظاهر':'');
     } else yAllEl.textContent='';
   }
 
