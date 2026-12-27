@@ -1529,7 +1529,7 @@ function kpiDecor(){
     const cp=D.channelPublic;
     if(cp&&cp.views!=null){
       const cd=String(cp.captured_at||'').slice(0,10);
-      yAllEl.textContent='صفحة القناة بتعدّ الظاهرة بس — '+nf2(cp.views)+(cd?' يوم '+arDay(cd):'')+(cp.videos!=null?' · '+arNum(cp.videos)+' فيديو ظاهر':'');
+      yAllEl.textContent='الإجمالي بيعدّ الخاص كمان، عشان كده أعلى من صفحة القناة اللي بتعدّ الظاهر بس — '+nf2(cp.views)+(cd?' يوم '+arDay(cd):'')+(cp.videos!=null?' · '+arNum(cp.videos)+' فيديو ظاهر':'');
     } else yAllEl.textContent='';
   }
 
